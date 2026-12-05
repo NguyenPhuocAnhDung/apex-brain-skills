@@ -1,0 +1,11 @@
+{
+  "skills-vault-auto-router": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 \"$HOME/skills-vault/scripts/skillctl.py\" route --hook",
+        "timeout": 10
+      }
+    ]
+  }
+}

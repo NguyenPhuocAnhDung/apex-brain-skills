@@ -1,0 +1,33 @@
+# Secrets, Keys, Credentials & Local Auth State (NEVER COMMIT)
+.env
+.env.*
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*secret*
+*token*
+*credential*
+*.auth.json
+.gemini/
+
+# Runtime Vault Data, Cloned Third-Party Repos, Indexes & Logs
+repos/
+index/
+curated-packs/
+knowledge-radar/
+logs/
+manifest.json
+tmp/
+
+# Python / OS / Editor Artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.db
+*.sqlite
+*.sqlite3
+.DS_Store
+Thumbs.db
