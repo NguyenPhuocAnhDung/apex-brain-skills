@@ -39,7 +39,7 @@ Let raw image dimensions after EXIF transpose be `(W, H)` in pixels:
 
 ## 4. Albumentations & OpenCV Geometric Invariants
 
-- **Strict Interpolation Rule:** Use `cv2.INTER_AREA` when downscaling (`< 1.0x`) to prevent moiré aliasing artifacts on thin defects; use `cv2.INTER_LINEAR` / `cv2.INTER_CUBIC` when upscaling; ALWAYS use `cv2.INTER_NEAREST` for integer class segmentation masks!
+- **Strict Interpolation Rule:** Use `cv2.INTER_AREA` when downscaling (`< 1.0x`) to prevent moiré aliasing artifacts on thin defects; use `cv2.INTER_LINEAR` / `INTER_CUBIC` when upscaling; ALWAYS use `cv2.INTER_NEAREST` for integer class segmentation masks!
 - **Border Filling:** Pad with constant neutral mean/gray `(114, 114, 114)` (`BORDER_CONSTANT`), never `BORDER_REFLECT` when training detectors (reflected partial objects without boxes confuse negative mining).
 - **Safe Geometric Augmentations:** Configure `A.Compose([...], bbox_params=A.BboxParams(format="coco", min_visibility=0.3, min_area=16, clip=True, label_fields=["category_ids"]))` so out-of-frame crops automatically drop invalid boxes and clamp remaining boxes safely.
 

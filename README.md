@@ -2,10 +2,10 @@
 
 > **Cross-Platform (Windows + Linux/macOS) 3-Ring Zero-Trust Fortress for Multi-Industry Strategy, Scientific Research (Q1–Q2), 10-Modality AI/Data Engineering, Software Craft & Autonomous 47-Feed 8-Domain All-Modality AI + Topic Deep-Search Engine.**
 >
-> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 10 Bộ Não Cốt Lõi Tier S+ + **68 pure-Markdown S+ skills** (`10` Core Brains + `22` clean-room + `35` S+ Master Skills + `1` `Causilo 1.5/TabArena` Tech Brief) + 73 Repo Chính chủ Đầu ngành (`cathrynlavery/diagram-design` v2.6 có sẵn, 0 aggregator) + **Radar 47 Nguồn / 8 Lĩnh Vực (thêm Kaggle Models/Datasets & Semantic Scholar) + Công cụ Truy vấn Đa góc Theo Chủ đề (`vault_auto_sync.py topic`) + Active CV & Precision BBox Pack + `scripts/cv_bbox_audit.py` + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
+> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 11 Bộ Não Cốt Lõi Tier S+ + **69 pure-Markdown S+ skills** (`11` Core Brains gồm `code-and-token-efficiency` & SSR/Black-on-White + `22` clean-room + `35` S+ Master Skills + `1` `Causilo 1.5/TabArena` Tech Brief) + 73 Repo Chính chủ Đầu ngành (`cathrynlavery/diagram-design` v2.6 có sẵn, 0 aggregator) + **Radar 47 Nguồn / 8 Lĩnh Vực (thêm Kaggle Models/Datasets & Semantic Scholar) + Công cụ Truy vấn Đa góc Theo Chủ đề (`vault_auto_sync.py topic`) + Active CV & Precision BBox Pack + `scripts/cv_bbox_audit.py` + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
 
 [![Security Gate](https://img.shields.io/badge/Clean--Room_Core-SAFE_(0_Critical)-brightgreen)](#security--zero-secrets-guarantee)
-[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-68_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
+[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-69_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
 [![Omni Radar](https://img.shields.io/badge/Omni_Radar-47_Feeds_%2F_8_Domains-purple)](#ring-2--autonomous-47-feed-8-domain-radar-all-modality-leaderboards--zero-trust-gate)
 [![Zero Aggregators](https://img.shields.io/badge/Aggregators-Purged_(73_First--Party_Repos)-success)](#security--zero-secrets-guarantee)
 
@@ -23,7 +23,7 @@ flowchart TD
     BgRadar --> Health["Self-Audit Health: audit-feeds (feed_health.json)"]
     BgRadar --> Quarantine["GitHub Radar Queue (Unimported until AST10 SAFE)"]
     Quarantine --> Scanner["Zero-Trust OWASP AST10 Scanner: vault_auto_sync.py scan"]
-    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 10 Core Brains + 58 sovereign-memory/ Skills"]
+    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 11 Core Brains + 58 sovereign-memory/ Skills"]
     Router --> Ring0
     Router --> Ring1["Ring 1: 73 First-Party Tier S+ Repos (Curated Multi-Industry Packs)"]
     Ring0 --> Output["Evidence-Verified Master Plan S+ & Stratified Council Debate"]
@@ -56,7 +56,7 @@ Tất cả 11 bộ não lõi đều được chuẩn hóa và kiểm toán đạ
 | 10 | `code-and-token-efficiency` | Search-before-read line slicing, surgical diffs, no duplicate logic, context-rot prevention & verification discipline. |
 | 11 | `github-skills-vault-navigator` | CLI & semantic FTS5 router guide across all 73 first-party repos, `sovereign-memory/`, and 11 curated packs. |
 
-### Clean-Room `sovereign-memory/` (`58` Audited Pure-Markdown Files + `10` Ring 0 Core Brains = `68` S+ Skills — `0` Critical Threats)
+### Clean-Room `sovereign-memory/` (`58` Audited Pure-Markdown Files + `11` Ring 0 Core Brains = `69` S+ Skills — `0` Critical, `0` Warnings)
 - `sovereign-memory/curated-cleanroom/`: Houses **22 pure-Markdown skills** (including `ctx-doctor`, `ctx-stats`, `handoff`, `safe-refactor`, `intended-vs-implemented`, `langgraph`, `rag-engineer`, `papers-skill`, `verify-citations`, `prompt-injection-defense`, etc.).
 - `sovereign-memory/splus-master-skills/`: Houses **35 specialized S+ Master Skills** spanning Adversarial Expert Council War-Room (`40` enterprise roles × `35` academic/NCKH angles), 10-Modality Zero-Leakage AI & Q1–Q2 Gap Mastery, **Tabular Foundation Models, `Causilo 1.5` & `TabArena` Mastery (#36: 173-paper PFN survey, TabPFN v2–v4, TabICL v2, Mitra, TabDPT, TACO, CARTE, TabM, 5 shift regimes, DistPFN-T/CALD/StaCOR, RQ1–RQ4 & Kaggle blending)**, **Computer Vision, Precision BBox & Imaging Mastery (#35: EXIF/BGR guards, xyxy/COCO/YOLO/VLM1000 & letterbox unmap, Apache-2.0 RF-DETR/RT-DETRv2/D-FINE vs AGPL-3.0 VETO, SAHI+WBF, ByteTrack, TensorRT & DICOM/WSI + `scripts/cv_bbox_audit.py`)**, **Full-Stack LLM Engineering & 15-Pillar Toolkit Mastery (#33: DSPy/Unsloth/TRL/vLLM/SGLang/Docling/Outlines/Langfuse/Promptfoo/Garak)**, **Applied AI Across All Domains (#34: Realtime Voice/Edge/ONNX/Vision/Robotics + 10-industry AI ROI)**, **Editorial Diagram & Architecture Visual Mastery (#32)**, OWASP AST10 Security Guard, BABOK/BPMN, Fintech/AML/Tax/E-Invoice, Legal/GRC, Supply Chain/WMS/TMS, Healthcare/EdTech, Growth/MEDDPICC, and Production SRE/QA.
 - `sovereign-memory/tech-briefs/`: Persistent self-learning folder storing verified clean-room playbooks including `tabular-foundation-models-causilo-tabarena` (`Causilo 1.5`, `TabArena`, Commercial License Hard VETO).

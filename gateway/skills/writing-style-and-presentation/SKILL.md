@@ -1,49 +1,34 @@
 ---
 name: writing-style-and-presentation
-description: >-
-  Technical writing, documentation, executive communication, and visual presentation
-  skill. Use when drafting reports, proposals, READMEs, RFCs, research summaries,
-  Mermaid diagrams, or bilingual Vietnamese/English explanations requiring crisp,
-  scannable, human-sounding structure.
+description: "Multi-topic drafting, tone/style adaptation (văn phong), anti-AI-cliché humanizing, and visual presentation formatting skill. Use for any draft, research paper, business proposal, executive memo, technical RFC, product copy, documentation, or slide/diagram layout in Vietnamese or English."
 ---
 
-# Writing Style and Presentation (Tier S+)
+# Writing Style & Presentation (Đa Đề Tài, Đa Văn Phong)
 
-Deliver complex technical, scientific, and executive outputs with **zero AI fluff**, immediate decision clarity, and scannable visual structure. See also `./references/style-and-format-profiles.md`.
+Use this skill whenever writing, editing, structuring, or polishing **any prose, draft, report, research paper, proposal, documentation, or presentation** across Vietnamese or English.
 
-## 1. BLUF Executive Pyramid Structure
+## 4-Step Drafting & Presentation Protocol
 
-1. **Answer First (1–2 Sentences):** State the verdict, root cause, status, or recommendation upfront before walking through methodology.
-2. **Evidence & Tradeoff Body:** Group supporting proof into logical clusters backed by exact file paths (`file://` links), line numbers, symbol names, or dated numbers.
-3. **Actionable Close:** End with exact next moves, verification commands, or unresolved user decisions.
+1. **Calibrate Audience, Genre & Tone** (see [style-and-format-profiles.md](./references/style-and-format-profiles.md)):
+   - Identify **Reader** (C-level executive, engineering team, academic reviewer, customer, general reader), **Goal** (decide, learn, persuade, execute), **Language** (Vietnamese / English / bilingual technical), and **Format** (Markdown report, DOCX, PDF, PPTX slides, HTML/SVG).
+   - Lock the matching structural template before drafting (BLUF for business/exec, IMRaD for research, Context-Decision-Tradeoffs for technical RFC).
 
-## 2. Bilingual Vietnamese / English Precision Rules
+2. **Design Visual Hierarchy for Scannability**:
+   - Lead with the **answer/insight first**; never bury the conclusion under 3 paragraphs of warm-up.
+   - Convert dense comparisons into **Markdown tables**, multi-step flows into **Mermaid/SVG diagrams**, and critical caveats into **concise callouts** (`> [!IMPORTANT]`, `> [!WARNING]`).
+   - Keep paragraphs short (2–4 sentences), vary sentence rhythm, and use descriptive headings that convey the takeaway (`"ClickHouse cuts p95 to 18ms"` instead of `"Database Performance"`).
 
-- **Match User Language Naturally:** Write crisp, modern Vietnamese technical prose when asked in Vietnamese, or sharp concise English otherwise.
-- **Keep Canonical Technical Identifiers Exact:** Preserve symbol names, flags, API paths, and well-known technical terms (`p95 latency`, `walk-forward CV`, `Zero-Trust`, `unit economics`, `HIPAA`) instead of forced awkward word-for-word translations.
-- **Strict Honesty Discipline (No Hype, No Guesswork):**
-  - Never state unverified outputs, unrun tests, or guessed metrics as fact.
-  - Label inferred points explicitly; never pad gaps with confident-sounding fluff.
+3. **Humanize & Strip AI Slop**:
+   - Remove hollow AI clichés in English (*"delve", "tapestry", "testament", "game-changer", "in today's fast-paced landscape", "moreover/furthermore" chains*) and in Vietnamese (*"trong bối cảnh hiện nay", "đóng vai trò vô cùng quan trọng", "một cách toàn diện và tối ưu nhất", "không thể phủ nhận rằng"*).
+   - Replace vague adjectives with **concrete numbers, mechanisms, or examples**.
+   - Avoid artificial triads ("nhanh chóng, hiệu quả và bền vững") when 1–2 precise facts are stronger.
 
-## 3. Humanizer Discipline (Zero AI Slop)
+4. **Route to Specialized Vault Tools When Needed**:
+   - For deep editorial de-AI polishing: search `humanizer` / `content-humanizer` in `$SKILLS_VAULT_DIR`.
+   - For high-craft diagrams (52 types HTML/SVG): search `diagram-design`.
+   - For Office / PDF deliverables: search `docx`, `pptx`, `pdf`, `xlsx`.
 
-- **Cut Empty Openers:** Delete filler like *"Certainly! In today's rapidly evolving landscape..."*, *"Here is a comprehensive overview..."*.
-- **Ban Hollow Adjectives:** Replace vague praise (*"robust, seamless, game-changing, state-of-the-art, holistic"*) with verifiable facts, counts, latencies, or failure guards.
-- **Concise Bold Lead-ins:** Use `- **Decision:** ...` bullets and clean Markdown tables rather than 10-line unbroken walls of text.
-
-## 4. Visual & Mermaid Diagram Selection Matrix
-
-| Information Pattern | Best Format | Guardrail |
-| :--- | :--- | :--- |
-| Multi-option comparison (`>= 2` paths) | Markdown Table | Include decisive metric columns (`Cost`, `Latency`, `Risk`, `Verdict`) |
-| Architecture / data flow (`> 3` components) | `flowchart TD/LR` | Quote labels with brackets/parens (`id["Label (Detail)"]`); no HTML tags |
-| API handshake / multi-agent turns | `sequenceDiagram` | Keep steps ordered chronologically without clutter |
-| Schema / entity relations | `erDiagram` | Show exact primary/foreign keys |
-| Critical warning or blocking gate | GitHub Alert (`> [!WARNING]` / `> [!IMPORTANT]`) | Never nest or stack alerts back-to-back |
-
-## 5. Pre-Send Presentation Checklist
-
-- [ ] Verdict / direct answer appears in the first 2 lines.
-- [ ] Every file referenced uses clickable `[basename](file:///abs/path)` format.
-- [ ] Only directly verified facts, numbers, and post-edit test outputs are reported.
-- [ ] Zero generic AI transition fluff or inflated claims.
+5. **Mandatory Word (`.docx`) & Formal Draft Standard (Bắt buộc cho mọi bản thảo & file Word)**:
+   - **NO horizontal lines / decorative bars (`KHÔNG đường kẻ ngang`)**: NEVER add bottom paragraph borders (`w:pBdr`) under headings, titles, or running headers, and NEVER add decorative horizontal divider lines (`---`, shapes, or colored bars) in Word documents or formal manuscripts.
+   - **Pure White Tables & Boxes (`100% nền trắng, không tô màu`)**: ALL tables (including header rows and alternating rows) and ALL callout/summary boxes MUST have pure white / transparent background (zero `w:shd` colored fills), using clean thin black (`#000000`) grid borders only.
+   - **Pure Black Text Everywhere (`100% chữ màu đen #000000`)**: ALL text across the entire document (Cover, H1–H3, body, bullets, inline terms, table headers, table cells, callouts, headers, footers) MUST be `#000000` black. Express visual hierarchy strictly through font size, bold, italic, and spacing — zero blue/gray/colored text.
