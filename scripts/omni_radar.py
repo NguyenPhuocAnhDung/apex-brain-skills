@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import concurrent.futures
 import csv
+import gzip
 import html
 import io
 import json
@@ -96,10 +97,16 @@ def save_json_atomic(path: Path, payload: dict) -> None:
 def http_get_text(url: str, accept: str = "application/json", timeout: int = 12) -> str:
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "antigravity-vault-radar/6.0", "Accept": accept},
+        headers={"User-Agent": "antigravity-vault-radar/6.2", "Accept": accept},
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="ignore")
+        raw = resp.read()
+        if raw[:2] == b"\x1f\x8b" or "gzip" in (resp.headers.get("Content-Encoding") or "").lower():
+            try:
+                raw = gzip.decompress(raw)
+            except OSError:
+                pass
+        return raw.decode("utf-8", errors="ignore")
 
 
 def _clean_text(raw: object, max_len: int = 180) -> str:
@@ -523,15 +530,21 @@ def _fetch_arxiv_tracks(per_track: int = 3) -> dict[str, list[dict]]:
             + urllib.parse.quote(query)
             + f"&sortBy=submittedDate&sortOrder=descending&max_results={per_track}"
         )
-        root = ET.fromstring(http_get_text(url, accept="application/atom+xml", timeout=12))
         entries: list[dict] = []
-        for entry in root.findall("a:entry", ns):
-            aid = (entry.findtext("a:id", "", ns) or "").split("/abs/")[-1]
-            title = _clean_text(entry.findtext("a:title", "", ns), 170)
-            pub = (entry.findtext("a:published", "", ns) or "")[:10]
-            summary = _clean_text(entry.findtext("a:summary", "", ns), 160)
-            if title:
-                entries.append({"id": aid, "title": title, "published": pub, "url": f"https://arxiv.org/abs/{aid}", "summary": summary})
+        for attempt in range(2):
+            try:
+                root = ET.fromstring(http_get_text(url, accept="application/atom+xml", timeout=18))
+                for entry in root.findall("a:entry", ns):
+                    aid = (entry.findtext("a:id", "", ns) or "").split("/abs/")[-1]
+                    title = _clean_text(entry.findtext("a:title", "", ns), 170)
+                    pub = (entry.findtext("a:published", "", ns) or "")[:10]
+                    summary = _clean_text(entry.findtext("a:summary", "", ns), 160)
+                    if title:
+                        entries.append({"id": aid, "title": title, "published": pub, "url": f"https://arxiv.org/abs/{aid}", "summary": summary})
+                break
+            except Exception:
+                if attempt == 0:
+                    time.sleep(0.8)
         tracks[label] = entries
     return tracks
 
@@ -544,7 +557,7 @@ def _fetch_openalex_hot(limit: int = 6) -> list[dict]:
         f"https://api.openalex.org/works?filter=from_publication_date:{since_date},is_paratext:false"
         f"&sort=cited_by_count:desc&per-page={limit}&select=id,doi,title,publication_date,cited_by_count,primary_location"
     )
-    data = json.loads(http_get_text(url, timeout=12))
+    data = json.loads(http_get_text(url, timeout=18))
     return [
         {
             "title": _clean_text(w.get("title"), 180),
@@ -562,7 +575,7 @@ def _fetch_europe_pmc(limit: int = 6) -> list[dict]:
     since_60d = (utc_now() - timedelta(days=60)).strftime("%Y-%m-%d")
     query = urllib.parse.quote(f"SRC:MED AND FIRST_PDATE:[{since_60d} TO {today}]")
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={query}&sort=CITED+desc&pageSize={limit}&format=json"
-    data = json.loads(http_get_text(url, timeout=12))
+    data = json.loads(http_get_text(url, timeout=18))
     out: list[dict] = []
     for r in (data.get("resultList") or {}).get("result", []):
         pmid = str(r.get("pmid") or r.get("id") or "")
@@ -584,7 +597,7 @@ def _fetch_biorxiv_medrxiv(per_server: int = 4) -> list[dict]:
     out: list[dict] = []
     for srv in ("biorxiv", "medrxiv"):
         url = f"https://api.biorxiv.org/details/{srv}/{since_7d}/{today}/0/json"
-        data = json.loads(http_get_text(url, timeout=12))
+        data = json.loads(http_get_text(url, timeout=18))
         for item in (data.get("collection") or [])[:per_server]:
             doi = item.get("doi") or ""
             title = _clean_text(item.get("title"), 170)
@@ -720,7 +733,7 @@ def _fetch_worldbank_news(limit: int = 5) -> list[dict]:
 def _fetch_kaggle_models(limit: int = 12, search: str = "") -> list[dict]:
     qs = f"&search={urllib.parse.quote(search)}" if search else ""
     url = f"https://www.kaggle.com/api/v1/models/list?sortBy=hotness&pageSize={limit}{qs}"
-    data = json.loads(http_get_text(url, timeout=12))
+    data = json.loads(http_get_text(url, timeout=18))
     out: list[dict] = []
     for m in (data.get("models") or [])[:limit]:
         ref = m.get("ref") or f"{m.get('author') or ''}/{m.get('slug') or ''}".strip("/")
@@ -835,7 +848,7 @@ FEED_SPECS: list[tuple[str, str, str, object]] = [
     ("kaggle_datasets", "ai_rankings", "Kaggle Hottest Datasets", lambda: _fetch_kaggle_datasets(10)),
     # 2. ai_labs_releases (7)
     ("openai_blog", "ai_labs_releases", "OpenAI News", lambda: _fetch_rss_feed("https://openai.com/news/rss.xml", 4)),
-    ("deepmind_blog", "ai_labs_releases", "Google DeepMind Blog", lambda: _fetch_rss_feed("https://deepmind.google/blog/rss.xml", 4)),
+    ("deepmind_blog", "ai_labs_releases", "Google DeepMind Blog", lambda: _fetch_rss_feed("https://blog.google/technology/google-deepmind/rss/", 4)),
     ("google_ai_blog", "ai_labs_releases", "Google AI Blog", lambda: _fetch_rss_feed("https://blog.google/technology/ai/rss/", 4)),
     ("anthropic_blog", "ai_labs_releases", "Anthropic News", lambda: _fetch_rss_feed("https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", 4)),
     ("hf_blog", "ai_labs_releases", "Hugging Face Blog", lambda: _fetch_rss_feed("https://huggingface.co/blog/feed.xml", 4)),
@@ -1446,7 +1459,7 @@ def _topic_openalex(query: str, limit: int) -> list[dict]:
         + f"&filter=is_paratext:false&sort=relevance_score:desc&per-page={limit}"
         "&select=id,doi,title,publication_year,cited_by_count,primary_location"
     )
-    data = json.loads(http_get_text(url, timeout=12))
+    data = json.loads(http_get_text(url, timeout=18))
     return [
         {
             "title": _clean_text(w.get("title"), 180),
