@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""38-Feed 8-Domain Omnichannel Radar, Multi-Domain AI Leaderboard, FTS5 Memory & Self-Audit (v6.0)."""
+"""44-Feed 8-Domain Omnichannel Radar, All-Modality AI Leaderboard, FTS5 Memory & Self-Audit (v6.1)."""
 
 from __future__ import annotations
 
 import concurrent.futures
+import csv
 import html
+import io
 import json
 import os
 import re
@@ -36,7 +38,7 @@ QUARANTINE_PATH = INDEX_DIR / "quarantine.json"
 SYNC_STATE_PATH = INDEX_DIR / "sync_state.json"
 TREND_DB_PATH = INDEX_DIR / "radar_history.db"
 
-TOTAL_RADAR_FEEDS = 38
+TOTAL_RADAR_FEEDS = 44
 DOMAINS_COUNT = 8
 HISTORY_RETENTION_DAYS = 90
 
@@ -317,6 +319,155 @@ def _fetch_hf_datasets(limit: int = 6) -> list[dict]:
     ][:limit]
 
 
+def _fetch_tabarena_lb(limit: int = 10) -> list[dict]:
+    raw = http_get_text(
+        "https://huggingface.co/spaces/TabArena/leaderboard/raw/main/"
+        "data/entrants_models/imputation_no/splits_all/tasks_all/datasets_all/website_leaderboard.csv",
+        accept="text/csv,text/plain",
+        timeout=12,
+    )
+    reader = csv.DictReader(io.StringIO(raw))
+    out: list[dict] = []
+    for row in reader:
+        raw_model = (row.get("Model") or "").strip()
+        m_link = re.match(r"^\[([^\]]+)\]\(([^)]+)\)$", raw_model)
+        model_name = m_link.group(1) if m_link else raw_model
+        model_url = m_link.group(2) if m_link else "https://huggingface.co/spaces/TabArena/leaderboard"
+
+        def _col(prefix: str) -> str:
+            for k, v in row.items():
+                if k and k.startswith(prefix):
+                    return (v or "").strip()
+            return ""
+
+        try:
+            elo = round(float(_col("Elo [") or _col("Elo") or 0), 1)
+        except ValueError:
+            elo = 0.0
+        try:
+            score = round(float(_col("Score") or 0), 3)
+        except ValueError:
+            score = 0.0
+        out.append({
+            "model": model_name,
+            "url": model_url,
+            "elo": elo,
+            "score": score,
+            "train_s": _col("Median Train Time"),
+            "pred_s": _col("Median Predict Time"),
+            "commercial": _col("Commercial") or "Unknown",
+            "license": _clean_text(_col("License"), 65),
+            "org": _clean_text(_col("Organization"), 45),
+            "type": _clean_text(_col("TypeName"), 35),
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _fetch_gifteval_ts_lb(limit: int = 10) -> list[dict]:
+    raw = http_get_text(
+        "https://huggingface.co/spaces/Salesforce/GIFT-Eval/raw/main/results/grouped_results_by_domain.csv",
+        accept="text/csv,text/plain",
+        timeout=12,
+    )
+    reader = csv.DictReader(io.StringIO(raw))
+    agg: dict[str, dict] = {}
+    for row in reader:
+        model = (row.get("model") or "").strip()
+        if not model:
+            continue
+        try:
+            rk = float(row.get("rank") or "")
+        except ValueError:
+            continue
+        try:
+            mape = float(row.get("eval_metrics/MAPE[0.5]") or "")
+        except ValueError:
+            mape = None
+        b = agg.setdefault(model, {"ranks": [], "mapes": []})
+        b["ranks"].append(rk)
+        if mape is not None and mape < 100.0:
+            b["mapes"].append(mape)
+    out: list[dict] = []
+    for model, b in agg.items():
+        if len(b["ranks"]) < 3:
+            continue
+        mean_rank = round(sum(b["ranks"]) / len(b["ranks"]), 2)
+        mean_mape = round(sum(b["mapes"]) / len(b["mapes"]), 3) if b["mapes"] else None
+        out.append({
+            "model": model,
+            "mean_rank": mean_rank,
+            "mean_mape": mean_mape,
+            "domains_evaluated": len(b["ranks"]),
+            "url": "https://huggingface.co/spaces/Salesforce/GIFT-Eval",
+        })
+    out.sort(key=lambda x: x["mean_rank"])
+    return out[:limit]
+
+
+def _fetch_hf_by_tags(tags: tuple[tuple[str, str], ...], per_tag: int) -> list[dict]:
+    def _one(spec: tuple[str, str]) -> list[dict]:
+        tag, label = spec
+        raw = json.loads(http_get_text(
+            f"https://huggingface.co/api/models?pipeline_tag={urllib.parse.quote(tag)}&sort=trendingScore&direction=-1&limit={per_tag}",
+            timeout=10,
+        ))
+        return [
+            {
+                "id": m.get("id") or m.get("modelId") or "",
+                "modality": label,
+                "pipeline_tag": tag,
+                "likes": int(m.get("likes") or 0),
+                "downloads": int(m.get("downloads") or 0),
+                "url": f"https://huggingface.co/{m.get('id') or m.get('modelId') or ''}",
+            }
+            for m in raw if (m.get("id") or m.get("modelId"))
+        ][:per_tag]
+
+    out: list[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(tags)) as ex:
+        for chunk in ex.map(_one, tags):
+            out.extend(chunk)
+    return out
+
+
+def _fetch_hf_tabular_ts_models() -> list[dict]:
+    return _fetch_hf_by_tags(
+        (("tabular-classification", "Tabular"), ("time-series-forecasting", "Time-Series")),
+        per_tag=4,
+    )
+
+
+def _fetch_hf_audio_embed_vlm_models() -> list[dict]:
+    return _fetch_hf_by_tags(
+        (
+            ("automatic-speech-recognition", "Audio/ASR"),
+            ("feature-extraction", "Embeddings"),
+            ("image-text-to-text", "Vision-Language"),
+        ),
+        per_tag=3,
+    )
+
+
+def _fetch_hf_spaces_query(search: str = "", limit: int = 10) -> list[dict]:
+    qs = f"search={urllib.parse.quote(search)}&" if search else ""
+    raw = json.loads(http_get_text(
+        f"https://huggingface.co/api/spaces?{qs}sort=trendingScore&direction=-1&limit={limit}",
+        timeout=10,
+    ))
+    return [
+        {
+            "id": s.get("id") or "",
+            "likes": int(s.get("likes") or 0),
+            "trending_score": round(float(s.get("trendingScore") or 0), 1),
+            "sdk": s.get("sdk") or "gradio",
+            "url": f"https://huggingface.co/spaces/{s.get('id') or ''}",
+        }
+        for s in raw if s.get("id")
+    ][:limit]
+
+
 # --- Domain 2: ai_labs_releases (6 feeds) ---
 
 def _fetch_framework_releases() -> list[dict]:
@@ -566,22 +717,28 @@ def _fetch_worldbank_news(limit: int = 5) -> list[dict]:
     return out
 
 
-# Registry: (key, domain, display_name, fetcher) -> 38 Feeds across 8 Domains
+# Registry: (key, domain, display_name, fetcher) -> 44 Feeds across 8 Domains
 FEED_SPECS: list[tuple[str, str, str, object]] = [
-    # 1. ai_rankings (7)
+    # 1. ai_rankings (12) — All-Modality Models & Benchmarks
     ("openrouter_models", "ai_rankings", "OpenRouter Frontier Models", lambda: _fetch_openrouter_models(15)),
     ("swebench_lb", "ai_rankings", "SWE-bench Leaderboards", _fetch_swebench_lb),
     ("aider_polyglot_lb", "ai_rankings", "Aider Polyglot Leaderboard", lambda: _fetch_aider_polyglot(10)),
     ("evalplus_lb", "ai_rankings", "EvalPlus Coding Leaderboard", lambda: _fetch_evalplus_lb(10)),
     ("helm_capabilities", "ai_rankings", "Stanford HELM Capabilities", lambda: _fetch_helm_capabilities(10)),
+    ("tabarena_lb", "ai_rankings", "TabArena Tabular Leaderboard", lambda: _fetch_tabarena_lb(10)),
+    ("gifteval_ts_lb", "ai_rankings", "Salesforce GIFT-Eval Time-Series", lambda: _fetch_gifteval_ts_lb(10)),
     ("hf_models", "ai_rankings", "Hugging Face Trending Models", lambda: _fetch_hf_models(10)),
+    ("hf_tabular_ts_models", "ai_rankings", "HF Trending Tabular & Time-Series Models", _fetch_hf_tabular_ts_models),
+    ("hf_audio_embed_vlm_models", "ai_rankings", "HF Trending Audio/Embed/VLM Models", _fetch_hf_audio_embed_vlm_models),
     ("hf_datasets", "ai_rankings", "Hugging Face Trending Datasets", lambda: _fetch_hf_datasets(6)),
-    # 2. ai_labs_releases (6)
+    ("hf_trending_leaderboards", "ai_rankings", "Auto-Discovered HF Leaderboards", lambda: _fetch_hf_spaces_query("leaderboard", 10)),
+    # 2. ai_labs_releases (7)
     ("openai_blog", "ai_labs_releases", "OpenAI News", lambda: _fetch_rss_feed("https://openai.com/news/rss.xml", 4)),
     ("deepmind_blog", "ai_labs_releases", "Google DeepMind Blog", lambda: _fetch_rss_feed("https://deepmind.google/blog/rss.xml", 4)),
     ("google_ai_blog", "ai_labs_releases", "Google AI Blog", lambda: _fetch_rss_feed("https://blog.google/technology/ai/rss/", 4)),
     ("anthropic_blog", "ai_labs_releases", "Anthropic News", lambda: _fetch_rss_feed("https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml", 4)),
     ("hf_blog", "ai_labs_releases", "Hugging Face Blog", lambda: _fetch_rss_feed("https://huggingface.co/blog/feed.xml", 4)),
+    ("hf_trending_spaces", "ai_labs_releases", "HF Viral AI Innovation Spaces", lambda: _fetch_hf_spaces_query("", 10)),
     ("framework_releases", "ai_labs_releases", "AI/Data Framework Releases", _fetch_framework_releases),
     # 3. ai_research (2)
     ("hf_daily", "ai_research", "HF Daily Papers", lambda: _fetch_hf_daily(10)),
@@ -691,6 +848,23 @@ def _collect_trend_records(data: dict) -> list[tuple[str, str, str, str, str, st
     for d in data.get("hf_datasets", []):
         _add(d.get("url", ""), "ai_rankings", "HF Trending Datasets", "datasets", d.get("id", ""),
              f"likes={d.get('likes')} dl={d.get('downloads')}")
+    for r in data.get("tabarena_lb", []):
+        _add(r.get("url", ""), "ai_rankings", "TabArena", "tabular_benchmark",
+             f"{r.get('model')} ({r.get('org')}) — Elo {r.get('elo')}",
+             f"score={r.get('score')} commercial={r.get('commercial')} license={r.get('license')}")
+    for r in data.get("gifteval_ts_lb", []):
+        _add(f"urn:gifteval:{r.get('model')}", "ai_rankings", "GIFT-Eval", "timeseries_benchmark",
+             f"{r.get('model')} — MeanRank {r.get('mean_rank')}",
+             f"mean_mape={r.get('mean_mape')} domains={r.get('domains_evaluated')}")
+    for m in data.get("hf_tabular_ts_models", []) + data.get("hf_audio_embed_vlm_models", []):
+        _add(m.get("url", ""), "ai_rankings", f"HF {m.get('modality')}", "modality_models",
+             m.get("id", ""), f"tag={m.get('pipeline_tag')} likes={m.get('likes')} dl={m.get('downloads')}")
+    for s in data.get("hf_trending_leaderboards", []):
+        _add(s.get("url", ""), "ai_rankings", "HF Trending Leaderboards", "leaderboard_discovery",
+             s.get("id", ""), f"likes={s.get('likes')} trend={s.get('trending_score')} sdk={s.get('sdk')}")
+    for s in data.get("hf_trending_spaces", []):
+        _add(s.get("url", ""), "ai_labs_releases", "HF Viral Spaces", "ai_demos",
+             s.get("id", ""), f"likes={s.get('likes')} trend={s.get('trending_score')} sdk={s.get('sdk')}")
     for rel in data.get("framework_releases", []):
         _add(rel.get("url", ""), "ai_labs_releases", f"Release {rel.get('framework')}", "sdk_release",
              f"{rel.get('framework')} {rel.get('release')}", f"repo={rel.get('repo')} date={rel.get('published')}")
@@ -823,6 +997,24 @@ def _write_leaderboard_md(data: dict) -> None:
     for rel in data.get("framework_releases", []):
         lines.append(f"- **{rel['framework']}** (`{rel['repo']}`): `{rel['release']}` ({rel['published']}) — {rel['url']}")
 
+    lines += ["", "## 7. TabArena — Tabular Foundation Models & GBDTs (Check Commercial License!)", "| Rank | Model | Org | Elo | Train/Pred (s/1K) | Commercial | License |", "|---:|---|---|---:|---|---|---|"]
+    for idx, r in enumerate(data.get("tabarena_lb", [])[:10], start=1):
+        lines.append(f"| {idx} | [{r['model']}]({r['url']}) | {r['org'] or '-'} | {r['elo']} | {r['train_s']}/{r['pred_s']} | `{r['commercial']}` | {r['license'] or '-'} |")
+
+    lines += ["", "## 8. Salesforce GIFT-Eval — Time-Series Forecasting Models", "| Rank | Model | Mean Rank | Mean MAPE | Domains |", "|---:|---|---:|---:|---:|"]
+    for idx, r in enumerate(data.get("gifteval_ts_lb", [])[:10], start=1):
+        lines.append(f"| {idx} | `{r['model']}` | {r['mean_rank']} | {r['mean_mape'] if r['mean_mape'] is not None else '-'} | {r['domains_evaluated']} |")
+
+    lines += ["", "## 9. Trending Non-Chat AI Models by Modality (Tabular, Time-Series, Audio/ASR, Embeddings, VLM)", "| Modality | Repo ID | Likes | Downloads |", "|---|---|---:|---:|"]
+    for m in (data.get("hf_tabular_ts_models", []) + data.get("hf_audio_embed_vlm_models", []))[:17]:
+        lines.append(f"| {m['modality']} | `{m['id']}` | {m['likes']:,} | {m['downloads']:,} |")
+
+    lines += ["", "## 10. Auto-Discovered Viral AI Leaderboards & Innovation Spaces (Hugging Face)", "| Category | Space ID | Likes | Trend Score |", "|---|---|---:|---:|"]
+    for s in data.get("hf_trending_leaderboards", [])[:6]:
+        lines.append(f"| Leaderboard | `{s['id']}` | {s['likes']:,} | {s['trending_score']} |")
+    for s in data.get("hf_trending_spaces", [])[:6]:
+        lines.append(f"| Innovation Demo | `{s['id']}` | {s['likes']:,} | {s['trending_score']} |")
+
     LEADERBOARD_PATH.parent.mkdir(parents=True, exist_ok=True)
     LEADERBOARD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -831,17 +1023,27 @@ def _write_daily_brief_md(data: dict, db_rows: int) -> int:
     radar = load_json(RADAR_REPORT_PATH, {"candidates": []})
     quarantine = load_json(QUARANTINE_PATH, {"items": []})
     lines: list[str] = [
-        f"# Daily 38-Feed 8-Domain Omnichannel Global + Vietnam Brief (Updated: {data['fetched_at']})",
+        f"# Daily 44-Feed 8-Domain Omnichannel Global + Vietnam Brief (Updated: {data['fetched_at']})",
         "",
-        f"> Zero-cost 38-Feed OS (`{data['feeds_succeeded']}/{TOTAL_RADAR_FEEDS}` feeds OK | Signals: **{data['total_signals']}** | 90d FTS5 DB: **{db_rows}** rows | Leaderboard: `AI_MODEL_LEADERBOARD.md` | Skill queue: **{len(radar.get('candidates', []))}** | Quarantined: **{len(quarantine.get('items', []))}**)",
+        f"> Zero-cost 44-Feed OS (`{data['feeds_succeeded']}/{TOTAL_RADAR_FEEDS}` feeds OK | Signals: **{data['total_signals']}** | 90d FTS5 DB: **{db_rows}** rows | Leaderboard: `AI_MODEL_LEADERBOARD.md` | Skill queue: **{len(radar.get('candidates', []))}** | Quarantined: **{len(quarantine.get('items', []))}**)",
         "",
-        "## 1. AI Rankings, Frontier Models & Lab Releases",
+        "## 1. AI Rankings (All Modalities), Frontier Models & Lab Releases",
     ]
     helm0 = (data.get("helm_capabilities") or [{}])[0]
     swe0 = ((data.get("swebench_lb") or {}).get("Verified") or [{}])[0]
     aider0 = (data.get("aider_polyglot_lb") or [{}])[0]
+    tab0 = (data.get("tabarena_lb") or [{}])[0]
+    ts0 = (data.get("gifteval_ts_lb") or [{}])[0]
     if helm0:
-        lines.append(f"- **[Rankings] HELM #1:** `{helm0.get('model')}` (`{helm0.get('mean_score')}%`) | **SWE-bench Verified #1:** `{swe0.get('name', '-')}` (`{swe0.get('resolved', '-')}%`) | **Aider Polyglot #1:** `{aider0.get('model', '-')}` (`{aider0.get('pass_rate_2', '-')}%`) — see `AI_MODEL_LEADERBOARD.md`")
+        lines.append(f"- **[LLM/Coding Rankings] HELM #1:** `{helm0.get('model')}` (`{helm0.get('mean_score')}%`) | **SWE-bench #1:** `{swe0.get('name', '-')}` (`{swe0.get('resolved', '-')}%`) | **Aider #1:** `{aider0.get('model', '-')}` (`{aider0.get('pass_rate_2', '-')}%`)")
+    if tab0 or ts0:
+        lines.append(f"- **[Tabular & Time-Series Rankings] TabArena #1:** `{tab0.get('model', '-')}` (Elo `{tab0.get('elo', '-')}`, Commercial=`{tab0.get('commercial', '?')}`) | **GIFT-Eval #1:** `{ts0.get('model', '-')}` (MeanRank `{ts0.get('mean_rank', '-')}`) — full tables in `AI_MODEL_LEADERBOARD.md`")
+    if data.get("hf_tabular_ts_models") or data.get("hf_audio_embed_vlm_models"):
+        mods = ", ".join(f"`{m['id']}` ({m['modality']})" for m in (data.get("hf_tabular_ts_models", [])[:2] + data.get("hf_audio_embed_vlm_models", [])[:3]))
+        lines.append(f"- **[Trending Modality Models]** {mods}")
+    if data.get("hf_trending_spaces"):
+        sps = ", ".join(f"`{s['id']}` ({s['trending_score']})" for s in data.get("hf_trending_spaces", [])[:4])
+        lines.append(f"- **[Viral AI Innovation Spaces]** {sps}")
     for m in data.get("openrouter_models", [])[:4]:
         lines.append(f"- **[New Model `{m['created_date']}`] `{m['id']}`** (`{m['modality']}`, ctx `{m['context_length']:,}`, USD `{m['price_in_1m']}/{m['price_out_1m']}`/1M)")
     for key, tag in (("openai_blog", "OpenAI"), ("anthropic_blog", "Anthropic"), ("deepmind_blog", "DeepMind"), ("google_ai_blog", "Google AI"), ("hf_blog", "HF Blog")):

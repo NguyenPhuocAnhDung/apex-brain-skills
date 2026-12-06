@@ -25,12 +25,12 @@ Apply the exact split invariant, hygiene checks, compute-matched baselines, and 
 ## 5. Time-Series, Forecasting & Signals (`Finance / IoT / Physio`)
 - **Split Invariant (Hard VETO)**: Strict chronological / rolling-origin CV with purge & embargo gaps (`NEVER` random shuffle rows). Fit scalers, seasonal decomposition, and imputers inside each expanding train window ONLY.
 - **Data Hygiene**: Stamp every exogenous covariate with its real availability time (`as-of join` — zero lookahead bias), keep explicit irregular-sampling delta-t features, check stationarity/regime breaks.
-- **Baselines & Metrics**: Mandatory `Seasonal Naive -> ARIMA/ETS -> LightGBM (lags/rolling) -> TimesFM / PatchTST`. Report `WAPE`, `MASE`, `sMAPE`, and `Pinball / CRPS` for quantiles.
+- **Baselines & Metrics (2026-12-06)**: Mandatory `Seasonal Naive -> ARIMA/ETS -> LightGBM (lags/rolling) -> GIFT-Eval Foundation Baselines (Chronos-3 / TimesFM / PatchTST)`. Report `WAPE`, `MASE`, `sMAPE`, and `Pinball / CRPS` for quantiles.
 
 ## 6. Tabular, Survival & Bayesian Analytics
 - **Split Invariant (Hard VETO)**: Group/time-aware splits; target/frequency encoding strictly out-of-fold (`K-Fold OOF`) inside train. Store monetary values as `BIGINT` minor units.
 - **Data Hygiene**: Distinguish `MCAR` vs `MNAR` (add missingness flags); winsorize via train quantiles only; verify survival right-censoring alignment (`scikit-survival`).
-- **Baselines & Metrics**: Tuned `LightGBM / CatBoost / XGBoost` BEFORE deep tabular nets. Report `PR-AUC`, `LogLoss`, `Brier / ECE`, `C-index` (survival), and `SHAP` cross-seed rank stability (`PyMC` for uncertainty).
+- **Baselines & Metrics (2026-12-06)**: Tuned `LightGBM / CatBoost / XGBoost` AND TabArena Tabular Foundation Models (`NVIDIA Kumo-Tabular` OpenMDW-1.1 commercial / `Ant Group Inpriora` Apache-2.0 for production vs `Causilo 1.5` Elo 2067 / `TabPFN-3.5` Elo 1903 non-commercial weights for research ONLY — NEVER bypass weight license gates!). Report `PR-AUC`, `LogLoss`, `Brier / ECE`, `C-index` (survival), and `SHAP` cross-seed rank stability (`PyMC` for uncertainty).
 
 ## 7. Graph & Knowledge Graphs (`GNN`)
 - **Split Invariant (Hard VETO)**: Inductive or strict temporal edge/node split (prevent transductive future-edge neighborhood leakage into training message passing).

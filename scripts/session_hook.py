@@ -119,7 +119,7 @@ def main() -> int:
     signals_count = papers.get("total_signals", papers.get("total_papers", 0))
     cand_count = len(radar.get("candidates", []))
     msg = (
-        f"[Vault v6.0 38-Feed 8-Domain Radar & AI Model Leaderboard Active | Feeds: {feeds_ok}/38 ({paper_date}) | Signals: {signals_count} | "
+        f"[Vault v6.1 44-Feed 8-Domain Radar & All-Modality AI Leaderboard Active | Feeds: {feeds_ok}/44 ({paper_date}) | Signals: {signals_count} | "
         f"GitHub Candidates: {cand_count} | Brief: {DAILY_BRIEF_PATH} | Leaderboard: {LEADERBOARD_PATH} | "
         "Memory: vault_auto_sync.py search-trends \"<query>\" [--domain ...] | Self-Audit: vault_auto_sync.py audit-feeds] "
         "Always enforce Rule 0 without user commands: "

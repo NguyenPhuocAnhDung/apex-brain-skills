@@ -1,12 +1,12 @@
-# Apex Brain Skills — Sovereign Apex OS v6.0
+# Apex Brain Skills — Sovereign Apex OS v6.1
 
-> **Cross-Platform (Windows + Linux/macOS) 3-Ring Zero-Trust Fortress for Multi-Industry Strategy, Scientific Research (Q1–Q2), 10-Modality AI/Data Engineering, Software Craft & Autonomous 38-Feed 8-Domain Daily Intelligence.**
+> **Cross-Platform (Windows + Linux/macOS) 3-Ring Zero-Trust Fortress for Multi-Industry Strategy, Scientific Research (Q1–Q2), 10-Modality AI/Data Engineering, Software Craft & Autonomous 44-Feed 8-Domain All-Modality AI Intelligence.**
 >
-> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 10 Bộ Não Cốt Lõi Tier S+ + **63 pure-Markdown S+ skills** (`10` Core Brains + `22` clean-room + `31` S+ Industry/Adversarial/Visual Master Skills) + 73 Repo Chính chủ Đầu ngành (`cathrynlavery/diagram-design` v2.6 có sẵn, 0 aggregator) + **Radar 38 Nguồn / 8 Lĩnh Vực + Bảng Xếp Hạng Model AI Đa Chiều + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
+> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 10 Bộ Não Cốt Lõi Tier S+ + **64 pure-Markdown S+ skills** (`10` Core Brains + `22` clean-room + `31` S+ Master Skills + `1` `Causilo 1.5/TabArena` Tech Brief) + 73 Repo Chính chủ Đầu ngành (`cathrynlavery/diagram-design` v2.6 có sẵn, 0 aggregator) + **Radar 44 Nguồn / 8 Lĩnh Vực + Bảng Xếp Hạng Model AI Mọi Kiểu Dữ Liệu (LLM, Code, TabArena Tabular, GIFT-Eval Time-Series, Audio/VLM/Embed & Viral Spaces) + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
 
 [![Security Gate](https://img.shields.io/badge/Clean--Room_Core-SAFE_(0_Critical)-brightgreen)](#security--zero-secrets-guarantee)
-[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-63_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
-[![Omni Radar](https://img.shields.io/badge/Omni_Radar-38_Feeds_%2F_8_Domains-purple)](#ring-2--autonomous-38-feed-8-domain-radar-ai-leaderboard--zero-trust-gate)
+[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-64_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
+[![Omni Radar](https://img.shields.io/badge/Omni_Radar-44_Feeds_%2F_8_Domains-purple)](#ring-2--autonomous-44-feed-8-domain-radar-all-modality-leaderboards--zero-trust-gate)
 [![Zero Aggregators](https://img.shields.io/badge/Aggregators-Purged_(73_First--Party_Repos)-success)](#security--zero-secrets-guarantee)
 
 ---
@@ -19,11 +19,11 @@ flowchart TD
     Hook --> Gate{"Stale > 24h?"}
     Gate -- Yes --> BgRadar["Background Silent Daemon: vault_auto_sync.py auto-refresh"]
     Gate -- No --> Router["Bilingual EN/VI FTS5 Semantic Auto-Router"]
-    BgRadar --> Digest["38-Feed 8-Domain Brief + AI_MODEL_LEADERBOARD.md + 90d FTS5 DB"]
+    BgRadar --> Digest["44-Feed 8-Domain Brief + All-Modality AI_MODEL_LEADERBOARD.md + 90d FTS5 DB"]
     BgRadar --> Health["Self-Audit Health: audit-feeds (feed_health.json)"]
     BgRadar --> Quarantine["GitHub Radar Queue (Unimported until AST10 SAFE)"]
     Quarantine --> Scanner["Zero-Trust OWASP AST10 Scanner: vault_auto_sync.py scan"]
-    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 10 Core Brains + 53 sovereign-memory/ Skills"]
+    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 10 Core Brains + 54 sovereign-memory/ Skills"]
     Router --> Ring0
     Router --> Ring1["Ring 1: 73 First-Party Tier S+ Repos (Curated Multi-Industry Packs)"]
     Ring0 --> Output["Evidence-Verified Master Plan S+ & Stratified Council Debate"]
@@ -56,10 +56,10 @@ Tất cả 11 bộ não lõi đều được chuẩn hóa và kiểm toán đạ
 | 10 | `code-and-token-efficiency` | Search-before-read line slicing, surgical diffs, no duplicate logic, context-rot prevention & verification discipline. |
 | 11 | `github-skills-vault-navigator` | CLI & semantic FTS5 router guide across all 73 first-party repos, `sovereign-memory/`, and 11 curated packs. |
 
-### Clean-Room `sovereign-memory/` (`53` Audited Pure-Markdown Files + `10` Ring 0 Core Brains = `63` S+ Skills — `0` Critical Threats)
+### Clean-Room `sovereign-memory/` (`54` Audited Pure-Markdown Files + `10` Ring 0 Core Brains = `64` S+ Skills — `0` Critical Threats)
 - `sovereign-memory/curated-cleanroom/`: Houses **22 pure-Markdown skills** (including `ctx-doctor`, `ctx-stats`, `handoff`, `safe-refactor`, `intended-vs-implemented`, `langgraph`, `rag-engineer`, `papers-skill`, `verify-citations`, `prompt-injection-defense`, etc.).
 - `sovereign-memory/splus-master-skills/`: Houses **31 specialized S+ Master Skills** spanning Adversarial Expert Council War-Room (`40` enterprise roles × `35` academic/NCKH angles), 10-Modality Zero-Leakage AI & Q1–Q2 Gap Mastery, **Editorial Diagram & Architecture Visual Mastery (#32: 52-type HTML+SVG diagrams + codebase diagnosis + materiality-gated PR walkthroughs, Zero-Trust clean-room synthesis)**, OWASP AST10 Security Guard, BABOK/BPMN, Fintech/AML/Tax/E-Invoice, Legal/GRC, Supply Chain/WMS/TMS, Healthcare/EdTech, Growth/MEDDPICC, and Production SRE/QA.
-- `sovereign-memory/tech-briefs/`: Persistent self-learning folder where `universal-tech-tool-researcher` stores verified playbooks for new technologies discovered during live work.
+- `sovereign-memory/tech-briefs/`: Persistent self-learning folder storing verified clean-room playbooks including `tabular-foundation-models-causilo-tabarena` (`Causilo 1.5`, `TabArena`, Commercial License Hard VETO).
 
 ---
 
@@ -83,11 +83,11 @@ Quality distribution across all **407 curated skills**: **`386` Tier S+ (`94.8%`
 
 ---
 
-## Ring 2 — Autonomous 38-Feed 8-Domain Radar, AI Leaderboard & Zero-Trust Gate
+## Ring 2 — Autonomous 44-Feed 8-Domain Radar, All-Modality Leaderboards & Zero-Trust Gate
 
-- **38 Live Free Sources Across 8 Domains (`index/DAILY_TREND_BRIEF.md` + `index/AI_MODEL_LEADERBOARD.md`):**
-  1. **`ai_rankings` (7 feeds):** `OpenRouter Frontier Catalog` (context, modality, USD/1M price), `SWE-bench` (Verified/Multilingual/Multimodal), `Aider Polyglot`, `EvalPlus`, `Stanford HELM`, `Hugging Face Trending Models & Datasets`.
-  2. **`ai_labs_releases` (6 feeds):** `OpenAI News`, `Google DeepMind`, `Google AI Blog`, `Anthropic News`, `Hugging Face Blog`, and GitHub Atom Releases for `8` core SDKs (`vLLM`, `Transformers`, `LangGraph`, `PydanticAI`, `Google GenAI Py`, `Ollama`, `uv`, `DuckDB`).
+- **44 Live Free Sources Across 8 Domains (`index/DAILY_TREND_BRIEF.md` + `index/AI_MODEL_LEADERBOARD.md`):**
+  1. **`ai_rankings` (12 feeds — All Modalities):** `OpenRouter Frontier Catalog` (context, modality, USD/1M price), `SWE-bench` (Verified/Multilingual/Multimodal), `Aider Polyglot`, `EvalPlus`, `Stanford HELM`, **`TabArena` (Tabular Foundation Models: `Causilo 1.5`, `Kumo-Tabular`, `TabPFN-3.5` + Commercial License Gate)**, **`Salesforce GIFT-Eval` (Time-Series Forecasting)**, **HF Modality Trackers** (`Tabular`, `Time-Series`, `Audio/ASR`, `Embeddings`, `VLM`), `HF Trending Models & Datasets`, and **Auto-Discovered HF Leaderboard Spaces**.
+  2. **`ai_labs_releases` (7 feeds):** `OpenAI News`, `Google DeepMind`, `Google AI Blog`, `Anthropic News`, `Hugging Face Blog`, **HF Viral AI Innovation Spaces**, and GitHub Atom Releases for `8` core SDKs (`vLLM`, `Transformers`, `LangGraph`, `PydanticAI`, `Google GenAI Py`, `Ollama`, `uv`, `DuckDB`).
   3. **`ai_research` (2 feeds / 7 tracks):** `HF Daily Papers` + `arXiv` across 7 tracks (`LLM/Agents`, `CV/Medical`, `Speech/Multimodal`, `Time-Series/Tabular`, `Robotics`, `Cybersecurity`, `Econ/Quant`).
   4. **`science_biomed` (5 feeds):** `Nature`, `Science (AAAS)`, `OpenAlex` fastest-cited 60d, `Europe PMC / PubMed`, `bioRxiv & medRxiv`.
   5. **`dev_tech` (6 feeds):** `GitHub Hot Tools (14d)`, `TechCrunch AI`, `MIT Technology Review`, `Ars Technica`, `Hacker News`, `Lobste.rs`.

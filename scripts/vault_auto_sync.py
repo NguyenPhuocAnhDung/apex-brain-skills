@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Autonomous GitHub Radar, 38-Feed 8-Domain Radar CLI, OWASP AST10 Scanner & Safe Auto-Sync (v6.0)."""
+"""Autonomous GitHub Radar, 44-Feed 8-Domain Radar CLI, OWASP AST10 Scanner & Safe Auto-Sync (v6.1)."""
 
 from __future__ import annotations
 
@@ -339,6 +339,8 @@ def cmd_rankings(_args: argparse.Namespace) -> int:
         "swebench_verified_top5": (data.get("swebench_lb") or {}).get("Verified", [])[:5],
         "aider_polyglot_top5": data.get("aider_polyglot_lb", [])[:5],
         "evalplus_top5": data.get("evalplus_lb", [])[:5],
+        "tabarena_top5": data.get("tabarena_lb", [])[:5],
+        "gifteval_top5": data.get("gifteval_ts_lb", [])[:5],
         "openrouter_newest5": data.get("openrouter_models", [])[:5],
     }, indent=2, ensure_ascii=False))
     return 0
@@ -513,10 +515,10 @@ def cmd_auto_refresh(_args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Skills Vault v6.0 38-Feed 8-Domain Radar, AI Leaderboard & OWASP AST10 CLI")
+    parser = argparse.ArgumentParser(description="Skills Vault v6.1 44-Feed 8-Domain Radar, All-Modality AI Leaderboard & OWASP AST10 CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    sub.add_parser("status", help="Show instant sync, 38-feed & FTS5 radar status")
+    sub.add_parser("status", help="Show instant sync, 44-feed & FTS5 radar status")
 
     p_scan = sub.add_parser("scan", help="Scan a directory for OWASP AST10 skill threats")
     p_scan.add_argument("target", help="Directory path to scan")
@@ -524,9 +526,9 @@ def main() -> int:
     p_scan.add_argument("--out", help="Write JSON report to file")
 
     sub.add_parser("discover", help="Query GitHub public API for trending unseen skill repos")
-    sub.add_parser("papers", help="Fetch 38-Feed 8-Domain Radar & update AI_MODEL_LEADERBOARD + 90d FTS5 DB")
-    sub.add_parser("rankings", help="Show Multi-Domain AI Model Ranking summary & leaderboard path")
-    sub.add_parser("audit-feeds", help="Self-audit health & latency across all 38 feeds / 8 domains")
+    sub.add_parser("papers", help="Fetch 44-Feed 8-Domain Radar & update AI_MODEL_LEADERBOARD + 90d FTS5 DB")
+    sub.add_parser("rankings", help="Show All-Modality AI Model Ranking summary & leaderboard path")
+    sub.add_parser("audit-feeds", help="Self-audit health & latency across all 44 feeds / 8 domains")
 
     p_st = sub.add_parser("search-trends", help="Search 90-day FTS5 radar_history.db trend memory")
     p_st.add_argument("query", help="FTS5 query string (e.g. 'Claude OR Qwen' or 'Việt Nam')")
@@ -539,7 +541,7 @@ def main() -> int:
     p_imp = sub.add_parser("import-safe", help="Clone to staging, AST10 scan, and install only if safe")
     p_imp.add_argument("repo", help="GitHub repo <owner>/<repo>")
 
-    sub.add_parser("auto-refresh", help="Full automatic radar: GitHub + 38-Feed Radar (24h) + Safe Repo Sync (48h)")
+    sub.add_parser("auto-refresh", help="Full automatic radar: GitHub + 44-Feed Radar (24h) + Safe Repo Sync (48h)")
 
     args = parser.parse_args()
     dispatch = {
