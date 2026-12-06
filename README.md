@@ -2,10 +2,10 @@
 
 > **Cross-Platform (Windows + Linux/macOS) 3-Ring Zero-Trust Fortress for Multi-Industry Strategy, Scientific Research (Q1–Q2), 10-Modality AI/Data Engineering, Software Craft & Autonomous 38-Feed 8-Domain Daily Intelligence.**
 >
-> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 10 Bộ Não Cốt Lõi Tier S+ + **62 pure-Markdown S+ skills** (`10` Core Brains + `22` clean-room + `30` S+ Industry/Adversarial Master Skills) + 73 Repo Chính chủ Đầu ngành (0 aggregator) + **Radar 38 Nguồn / 8 Lĩnh Vực + Bảng Xếp Hạng Model AI Đa Chiều + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
+> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 10 Bộ Não Cốt Lõi Tier S+ + **63 pure-Markdown S+ skills** (`10` Core Brains + `22` clean-room + `31` S+ Industry/Adversarial/Visual Master Skills) + 73 Repo Chính chủ Đầu ngành (`cathrynlavery/diagram-design` v2.6 có sẵn, 0 aggregator) + **Radar 38 Nguồn / 8 Lĩnh Vực + Bảng Xếp Hạng Model AI Đa Chiều + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
 
 [![Security Gate](https://img.shields.io/badge/Clean--Room_Core-SAFE_(0_Critical)-brightgreen)](#security--zero-secrets-guarantee)
-[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-62_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
+[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-63_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
 [![Omni Radar](https://img.shields.io/badge/Omni_Radar-38_Feeds_%2F_8_Domains-purple)](#ring-2--autonomous-38-feed-8-domain-radar-ai-leaderboard--zero-trust-gate)
 [![Zero Aggregators](https://img.shields.io/badge/Aggregators-Purged_(73_First--Party_Repos)-success)](#security--zero-secrets-guarantee)
 
@@ -23,7 +23,7 @@ flowchart TD
     BgRadar --> Health["Self-Audit Health: audit-feeds (feed_health.json)"]
     BgRadar --> Quarantine["GitHub Radar Queue (Unimported until AST10 SAFE)"]
     Quarantine --> Scanner["Zero-Trust OWASP AST10 Scanner: vault_auto_sync.py scan"]
-    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 10 Core Brains + 52 sovereign-memory/ Skills"]
+    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 10 Core Brains + 53 sovereign-memory/ Skills"]
     Router --> Ring0
     Router --> Ring1["Ring 1: 73 First-Party Tier S+ Repos (Curated Multi-Industry Packs)"]
     Ring0 --> Output["Evidence-Verified Master Plan S+ & Stratified Council Debate"]
@@ -56,9 +56,9 @@ Tất cả 11 bộ não lõi đều được chuẩn hóa và kiểm toán đạ
 | 10 | `code-and-token-efficiency` | Search-before-read line slicing, surgical diffs, no duplicate logic, context-rot prevention & verification discipline. |
 | 11 | `github-skills-vault-navigator` | CLI & semantic FTS5 router guide across all 73 first-party repos, `sovereign-memory/`, and 11 curated packs. |
 
-### Clean-Room `sovereign-memory/` (`52` Audited Pure-Markdown Files + `10` Ring 0 Core Brains = `62` S+ Skills — `0` Critical Threats)
+### Clean-Room `sovereign-memory/` (`53` Audited Pure-Markdown Files + `10` Ring 0 Core Brains = `63` S+ Skills — `0` Critical Threats)
 - `sovereign-memory/curated-cleanroom/`: Houses **22 pure-Markdown skills** (including `ctx-doctor`, `ctx-stats`, `handoff`, `safe-refactor`, `intended-vs-implemented`, `langgraph`, `rag-engineer`, `papers-skill`, `verify-citations`, `prompt-injection-defense`, etc.).
-- `sovereign-memory/splus-master-skills/`: Houses **30 specialized S+ Master Skills** spanning Adversarial Expert Council War-Room (`40` enterprise roles × `35` academic/NCKH angles), 10-Modality Zero-Leakage AI & Q1–Q2 Gap Mastery, OWASP AST10 Security Guard, BABOK/BPMN, Fintech/AML/Tax/E-Invoice, Legal/GRC, Supply Chain/WMS/TMS, Healthcare/EdTech, Growth/MEDDPICC, and Production SRE/QA.
+- `sovereign-memory/splus-master-skills/`: Houses **31 specialized S+ Master Skills** spanning Adversarial Expert Council War-Room (`40` enterprise roles × `35` academic/NCKH angles), 10-Modality Zero-Leakage AI & Q1–Q2 Gap Mastery, **Editorial Diagram & Architecture Visual Mastery (#32: 52-type HTML+SVG diagrams + codebase diagnosis + materiality-gated PR walkthroughs, Zero-Trust clean-room synthesis)**, OWASP AST10 Security Guard, BABOK/BPMN, Fintech/AML/Tax/E-Invoice, Legal/GRC, Supply Chain/WMS/TMS, Healthcare/EdTech, Growth/MEDDPICC, and Production SRE/QA.
 - `sovereign-memory/tech-briefs/`: Persistent self-learning folder where `universal-tech-tool-researcher` stores verified playbooks for new technologies discovered during live work.
 
 ---

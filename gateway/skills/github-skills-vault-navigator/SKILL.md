@@ -8,7 +8,7 @@ description: >-
 
 # GitHub Skills Vault Navigator (Apex v4.0)
 
-Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`52` pure-Markdown S+ skills** in `sovereign-memory/` (**62 total in Ring 0**), **73 verified first-party/author-original Tier S+ repositories** with **0 community aggregators** (**Ring 1**), and **Autonomous 38-Feed 8-Domain Radar + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**).
+Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`53` pure-Markdown S+ skills** in `sovereign-memory/` (**63 total in Ring 0**, including `editorial-diagram-architecture-visual-mastery`), **73 verified first-party/author-original Tier S+ repositories** (including `cathrynlavery/diagram-design`, **0 community aggregators**) (**Ring 1**), and **Autonomous 38-Feed 8-Domain Radar + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**).
 
 ## 1. Quick Vault CLI Commands
 
