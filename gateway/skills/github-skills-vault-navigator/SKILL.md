@@ -8,7 +8,7 @@ description: >-
 
 # GitHub Skills Vault Navigator (Apex v4.0)
 
-Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`54` pure-Markdown S+ skills** in `sovereign-memory/` (**64 total in Ring 0**, including `editorial-diagram-architecture-visual-mastery` & `tabular-foundation-models-causilo-tabarena`), **73 verified first-party/author-original Tier S+ repositories** (including `cathrynlavery/diagram-design`, **0 community aggregators**) (**Ring 1**), and **Autonomous 44-Feed 8-Domain All-Modality Radar + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**).
+Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`56` pure-Markdown S+ skills** in `sovereign-memory/` (**66 total in Ring 0**, including `llm-engineering-full-stack-toolkit-mastery`, `applied-ai-all-domains-edge-voice-robotics-blueprint`, `editorial-diagram-architecture-visual-mastery` & `tabular-foundation-models-causilo-tabarena`), **73 verified first-party/author-original Tier S+ repositories** (including `cathrynlavery/diagram-design`, **0 community aggregators**) (**Ring 1**), and **Autonomous 44-Feed 8-Domain All-Modality Radar + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**).
 
 ## 1. Quick Vault CLI Commands
 
