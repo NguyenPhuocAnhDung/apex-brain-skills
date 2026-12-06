@@ -1,8 +1,8 @@
 {
   "name": "skills-vault-gateway",
-  "displayName": "Sovereign Apex OS v6.1 (3-Ring Tier S+ & 44-Feed All-Modality Radar)",
-  "description": "3-Ring Zero-Trust Sovereign Fortress: 10 Always-On Clean-Room Core Brains + 57 audited pure-Markdown S+ skills in sovereign-memory/ (67 total, including Computer Vision Precision BBox/SAHI/DETR #35 + cv_bbox_audit.py, full-stack LLM 15-pillar toolkit, Applied AI Voice/Edge/Robotics, editorial diagram mastery & Causilo/TabArena brief) + 73 verified first-party Tier S+ repos + Autonomous 44-Feed 8-Domain Omnichannel Radar, 90d FTS5 Trend Memory, Self-Audit & OWASP AST10 Malware Gate.",
-  "version": "6.1.0",
+  "displayName": "Sovereign Apex OS v6.2 (3-Ring Tier S+ & 47-Feed All-Modality Radar)",
+  "description": "3-Ring Zero-Trust Sovereign Fortress: 10 Always-On Clean-Room Core Brains + 58 audited pure-Markdown S+ skills in sovereign-memory/ (68 total, including Tabular Foundation Models/Causilo/TabArena #36, Computer Vision Precision BBox/SAHI/DETR #35 + cv_bbox_audit.py, full-stack LLM 15-pillar toolkit, Applied AI Voice/Edge/Robotics, editorial diagram mastery) + 73 verified first-party Tier S+ repos + Autonomous 47-Feed 8-Domain Radar (+Kaggle +Semantic Scholar), On-Demand Multi-Angle Topic Engine, 90d FTS5 Trend Memory, Self-Audit & OWASP AST10 Malware Gate.",
+  "version": "6.2.0",
   "suggestedPrompts": [
     "Convene the Hierarchical Academic & Enterprise Council to stress-test this research gap, unit economics, and regulatory risk",
     "Audit our dataset modality (Vision / DICOM / Speech / Time-Series / Tabular) for data leakage before training",

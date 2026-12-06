@@ -6,9 +6,9 @@ description: >-
   skills across 11 packs) with Malware Gate & Daily Paper/Tech Radar.
 ---
 
-# GitHub Skills Vault Navigator (Apex v4.0)
+# GitHub Skills Vault Navigator (Apex v6.2)
 
-Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`57` pure-Markdown S+ skills** in `sovereign-memory/` (**67 total in Ring 0**, including `computer-vision-bbox-imaging-mastery`, `llm-engineering-full-stack-toolkit-mastery`, `applied-ai-all-domains-edge-voice-robotics-blueprint`, `editorial-diagram-architecture-visual-mastery` & `tabular-foundation-models-causilo-tabarena`), **73 verified first-party/author-original Tier S+ repositories** (including `cathrynlavery/diagram-design`, **0 community aggregators**) (**Ring 1**), and **Autonomous 44-Feed 8-Domain All-Modality Radar + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**), plus deterministic CV QA CLI `scripts/cv_bbox_audit.py`.
+Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`58` pure-Markdown S+ skills** in `sovereign-memory/` (**68 total in Ring 0**, including `tabular-foundation-models-causilo-tabarena-mastery`, `computer-vision-bbox-imaging-mastery`, `llm-engineering-full-stack-toolkit-mastery`, `applied-ai-all-domains-edge-voice-robotics-blueprint`, `editorial-diagram-architecture-visual-mastery` & `tabular-foundation-models-causilo-tabarena`), **73 verified first-party/author-original Tier S+ repositories** (including `cathrynlavery/diagram-design`, **0 community aggregators**) (**Ring 1**), and **Autonomous 47-Feed 8-Domain All-Modality Radar (+Kaggle & Semantic Scholar) + On-Demand Multi-Angle `topic` Deep-Search Engine + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**), plus deterministic CV QA CLI `scripts/cv_bbox_audit.py`.
 
 ## 1. Quick Vault CLI Commands
 
@@ -28,10 +28,11 @@ python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/skillctl.py" show <skil
 # 5. Zero-Trust OWASP AST10 malware & prompt-injection scan
 python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" scan /path/to/skill
 
-# 6. Full 38-Feed 8-Domain Radar + Multi-Domain AI Model Leaderboard + 90d FTS5 DB
+# 6. Full 47-Feed 8-Domain Radar (+Kaggle +Semantic Scholar) + Multi-Domain AI Model Leaderboard + 90d FTS5 DB
 python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" papers
 
-# 7. Query 90-day FTS5 trend archive & self-audit feed health
+# 7. On-Demand Multi-Angle Topic Synthesis (OpenAlex/arXiv/S2/HF/Kaggle/GitHub + 90d FTS5), Trend Query & Self-Audit
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" topic "<topic>" --limit 5 --markdown
 python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" search-trends "<query>" --domain ai_rankings
 python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" audit-feeds
 

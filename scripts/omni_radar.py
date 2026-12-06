@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""44-Feed 8-Domain Omnichannel Radar, All-Modality AI Leaderboard, FTS5 Memory & Self-Audit (v6.1)."""
+"""47-Feed 8-Domain Omnichannel Radar, All-Modality AI Leaderboard, Topic Deep-Search & FTS5 Memory (v6.2)."""
 
 from __future__ import annotations
 
@@ -38,7 +38,7 @@ QUARANTINE_PATH = INDEX_DIR / "quarantine.json"
 SYNC_STATE_PATH = INDEX_DIR / "sync_state.json"
 TREND_DB_PATH = INDEX_DIR / "radar_history.db"
 
-TOTAL_RADAR_FEEDS = 44
+TOTAL_RADAR_FEEDS = 47
 DOMAINS_COUNT = 8
 HISTORY_RETENTION_DAYS = 90
 
@@ -717,7 +717,106 @@ def _fetch_worldbank_news(limit: int = 5) -> list[dict]:
     return out
 
 
-# Registry: (key, domain, display_name, fetcher) -> 44 Feeds across 8 Domains
+def _fetch_kaggle_models(limit: int = 12, search: str = "") -> list[dict]:
+    qs = f"&search={urllib.parse.quote(search)}" if search else ""
+    url = f"https://www.kaggle.com/api/v1/models/list?sortBy=hotness&pageSize={limit}{qs}"
+    data = json.loads(http_get_text(url, timeout=12))
+    out: list[dict] = []
+    for m in (data.get("models") or [])[:limit]:
+        ref = m.get("ref") or f"{m.get('author') or ''}/{m.get('slug') or ''}".strip("/")
+        title = _clean_text(m.get("title") or m.get("slug") or ref, 160)
+        if not ref:
+            continue
+        out.append({
+            "ref": ref,
+            "title": title,
+            "author": m.get("author") or ref.split("/")[0],
+            "votes": int(m.get("voteCountNullable") or m.get("voteCount") or 0),
+            "summary": _clean_text(m.get("subtitle"), 150),
+            "url": f"https://www.kaggle.com/models/{ref}",
+        })
+    return out
+
+
+def _fetch_kaggle_datasets(limit: int = 10, search: str = "") -> list[dict]:
+    qs = f"&search={urllib.parse.quote(search)}" if search else ""
+    url = f"https://www.kaggle.com/api/v1/datasets/list?sortBy=hottest&page=1{qs}"
+    raw = json.loads(http_get_text(url, timeout=12))
+    out: list[dict] = []
+    for d in (raw if isinstance(raw, list) else [])[:limit]:
+        ref = d.get("ref") or f"{d.get('ownerRefNullable') or ''}/{d.get('slug') or ''}".strip("/")
+        title = _clean_text(d.get("titleNullable") or d.get("title") or ref, 160)
+        if not ref and not title:
+            continue
+        url_val = d.get("urlNullable") or (f"https://www.kaggle.com/datasets/{ref}" if ref else "")
+        out.append({
+            "ref": ref,
+            "title": title,
+            "owner": d.get("ownerNameNullable") or d.get("creatorNameNullable") or (ref.split("/")[0] if "/" in ref else ""),
+            "votes": int(d.get("voteCountNullable") or 0),
+            "downloads": int(d.get("downloadCountNullable") or 0),
+            "license": _clean_text(d.get("licenseNameNullable") or "-", 50),
+            "summary": _clean_text(d.get("subtitleNullable"), 140),
+            "url": url_val,
+        })
+    return out
+
+
+def _fetch_semantic_scholar_papers(
+    query: str = "foundation model OR tabular OR agent",
+    limit: int = 8,
+    recent_only: bool = True,
+) -> list[dict]:
+    q_enc = urllib.parse.quote(query)
+    yr = "&year=2025-" if recent_only else ""
+    s2_url = (
+        f"https://api.semanticscholar.org/graph/v1/paper/search?query={q_enc}{yr}"
+        f"&sort=citationCount:desc&limit={limit}&fields=title,year,citationCount,url,openAccessPdf,tldr"
+    )
+    try:
+        data = json.loads(http_get_text(s2_url, timeout=10))
+        out: list[dict] = []
+        for p in (data.get("data") or [])[:limit]:
+            title = _clean_text(p.get("title"), 180)
+            if not title:
+                continue
+            pdf_url = ((p.get("openAccessPdf") or {}) if isinstance(p.get("openAccessPdf"), dict) else {}).get("url") or ""
+            tldr_txt = ((p.get("tldr") or {}) if isinstance(p.get("tldr"), dict) else {}).get("text") or ""
+            out.append({
+                "title": title,
+                "year": p.get("year") or "",
+                "cited_by": int(p.get("citationCount") or 0),
+                "url": p.get("url") or pdf_url or "",
+                "pdf_url": pdf_url,
+                "tldr": _clean_text(tldr_txt, 170),
+                "source_api": "semantic_scholar",
+            })
+        if out:
+            return out
+    except Exception:
+        pass
+    # Clean OpenAlex fallback if Semantic Scholar throttles (HTTP 429)
+    filt = f"&filter=from_publication_date:{(utc_now() - timedelta(days=365)).strftime('%Y-%m-%d')},is_paratext:false" if recent_only else "&filter=is_paratext:false"
+    oa_url = (
+        f"https://api.openalex.org/works?search={q_enc}{filt}&sort=cited_by_count:desc&per-page={limit}"
+        "&select=id,doi,title,publication_year,cited_by_count,primary_location"
+    )
+    oa = json.loads(http_get_text(oa_url, timeout=12))
+    return [
+        {
+            "title": _clean_text(w.get("title"), 180),
+            "year": w.get("publication_year") or "",
+            "cited_by": int(w.get("cited_by_count") or 0),
+            "url": w.get("doi") or w.get("id") or "",
+            "pdf_url": ((w.get("primary_location") or {}).get("pdf_url") or ""),
+            "tldr": ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "",
+            "source_api": "openalex_fallback",
+        }
+        for w in oa.get("results", []) if w.get("title")
+    ][:limit]
+
+
+# Registry: (key, domain, display_name, fetcher) -> 47 Feeds across 8 Domains
 FEED_SPECS: list[tuple[str, str, str, object]] = [
     # 1. ai_rankings (12) — All-Modality Models & Benchmarks
     ("openrouter_models", "ai_rankings", "OpenRouter Frontier Models", lambda: _fetch_openrouter_models(15)),
@@ -732,6 +831,8 @@ FEED_SPECS: list[tuple[str, str, str, object]] = [
     ("hf_audio_embed_vlm_models", "ai_rankings", "HF Trending Audio/Embed/VLM Models", _fetch_hf_audio_embed_vlm_models),
     ("hf_datasets", "ai_rankings", "Hugging Face Trending Datasets", lambda: _fetch_hf_datasets(6)),
     ("hf_trending_leaderboards", "ai_rankings", "Auto-Discovered HF Leaderboards", lambda: _fetch_hf_spaces_query("leaderboard", 10)),
+    ("kaggle_models", "ai_rankings", "Kaggle Trending Models", lambda: _fetch_kaggle_models(12)),
+    ("kaggle_datasets", "ai_rankings", "Kaggle Hottest Datasets", lambda: _fetch_kaggle_datasets(10)),
     # 2. ai_labs_releases (7)
     ("openai_blog", "ai_labs_releases", "OpenAI News", lambda: _fetch_rss_feed("https://openai.com/news/rss.xml", 4)),
     ("deepmind_blog", "ai_labs_releases", "Google DeepMind Blog", lambda: _fetch_rss_feed("https://deepmind.google/blog/rss.xml", 4)),
@@ -743,6 +844,7 @@ FEED_SPECS: list[tuple[str, str, str, object]] = [
     # 3. ai_research (2)
     ("hf_daily", "ai_research", "HF Daily Papers", lambda: _fetch_hf_daily(10)),
     ("arxiv_tracks", "ai_research", "arXiv 7-Track Radar", lambda: _fetch_arxiv_tracks(3)),
+    ("semantic_scholar_hot", "ai_research", "Semantic Scholar Top Papers", lambda: _fetch_semantic_scholar_papers(limit=8, recent_only=True)),
     # 4. science_biomed (5)
     ("openalex_hot", "science_biomed", "OpenAlex Fastest-Cited 60d", lambda: _fetch_openalex_hot(6)),
     ("nature_rss", "science_biomed", "Nature Journal", lambda: _fetch_rss_feed("https://www.nature.com/nature.rss", 5)),
@@ -873,6 +975,12 @@ def _collect_trend_records(data: dict) -> list[tuple[str, str, str, str, str, st
             _add(it.get("url", ""), "ai_labs_releases", src, "ai_lab_blog", it.get("title", ""), it.get("summary", ""))
     for p in data.get("hf_daily", []):
         _add(p.get("url", ""), "ai_research", "HF Daily Papers", "ai_papers", p.get("title", ""), p.get("summary", ""))
+    for s in data.get("semantic_scholar_hot", []):
+        _add(s.get("url", ""), "ai_research", "Semantic Scholar", "ai_papers", s.get("title", ""), f"year={s.get('year')} cited={s.get('cited_by')} {s.get('tldr', '')}")
+    for km in data.get("kaggle_models", []):
+        _add(km.get("url", ""), "ai_rankings", "Kaggle Models", "kaggle_model", km.get("title", ""), f"ref={km.get('ref')} votes={km.get('votes')} {km.get('summary', '')}")
+    for kd in data.get("kaggle_datasets", []):
+        _add(kd.get("url", ""), "ai_rankings", "Kaggle Datasets", "kaggle_dataset", kd.get("title", ""), f"ref={kd.get('ref')} votes={kd.get('votes')} dl={kd.get('downloads')} {kd.get('license', '')}")
     for track, items in (data.get("arxiv_tracks") or {}).items():
         for it in items:
             _add(it.get("url", ""), "ai_research", f"arXiv ({track})", "arxiv", it.get("title", ""), it.get("summary", ""))
@@ -1015,6 +1123,12 @@ def _write_leaderboard_md(data: dict) -> None:
     for s in data.get("hf_trending_spaces", [])[:6]:
         lines.append(f"| Innovation Demo | `{s['id']}` | {s['likes']:,} | {s['trending_score']} |")
 
+    lines += ["", "## 11. Kaggle Trending Models & Datasets", "| Kind | Ref | Title | Owner | Votes / Downloads |", "|---|---|---|---|---:|"]
+    for km in data.get("kaggle_models", [])[:6]:
+        lines.append(f"| Model | `{km['ref']}` | {km['title'][:60]} | {km['author']} | {km['votes']:,} votes |")
+    for kd in data.get("kaggle_datasets", [])[:6]:
+        lines.append(f"| Dataset | `{kd['ref']}` | {kd['title'][:60]} | {kd['owner']} | {kd['votes']:,} votes / {kd['downloads']:,} dl |")
+
     LEADERBOARD_PATH.parent.mkdir(parents=True, exist_ok=True)
     LEADERBOARD_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
@@ -1023,9 +1137,9 @@ def _write_daily_brief_md(data: dict, db_rows: int) -> int:
     radar = load_json(RADAR_REPORT_PATH, {"candidates": []})
     quarantine = load_json(QUARANTINE_PATH, {"items": []})
     lines: list[str] = [
-        f"# Daily 44-Feed 8-Domain Omnichannel Global + Vietnam Brief (Updated: {data['fetched_at']})",
+        f"# Daily 47-Feed 8-Domain Omnichannel Global + Vietnam Brief (Updated: {data['fetched_at']})",
         "",
-        f"> Zero-cost 44-Feed OS (`{data['feeds_succeeded']}/{TOTAL_RADAR_FEEDS}` feeds OK | Signals: **{data['total_signals']}** | 90d FTS5 DB: **{db_rows}** rows | Leaderboard: `AI_MODEL_LEADERBOARD.md` | Skill queue: **{len(radar.get('candidates', []))}** | Quarantined: **{len(quarantine.get('items', []))}**)",
+        f"> Zero-cost 47-Feed OS (`{data['feeds_succeeded']}/{TOTAL_RADAR_FEEDS}` feeds OK | Signals: **{data['total_signals']}** | 90d FTS5 DB: **{db_rows}** rows | Leaderboard: `AI_MODEL_LEADERBOARD.md` | Skill queue: **{len(radar.get('candidates', []))}** | Quarantined: **{len(quarantine.get('items', []))}**)",
         "",
         "## 1. AI Rankings (All Modalities), Frontier Models & Lab Releases",
     ]
@@ -1044,6 +1158,10 @@ def _write_daily_brief_md(data: dict, db_rows: int) -> int:
     if data.get("hf_trending_spaces"):
         sps = ", ".join(f"`{s['id']}` ({s['trending_score']})" for s in data.get("hf_trending_spaces", [])[:4])
         lines.append(f"- **[Viral AI Innovation Spaces]** {sps}")
+    if data.get("kaggle_models") or data.get("kaggle_datasets"):
+        km_txt = ", ".join(f"`{km['ref']}` ({km['votes']}v)" for km in data.get("kaggle_models", [])[:3])
+        kd_txt = ", ".join(f"`{kd['ref']}` ({kd['votes']}v)" for kd in data.get("kaggle_datasets", [])[:3])
+        lines.append(f"- **[Kaggle Models & Datasets]** Models: {km_txt or '-'} | Datasets: {kd_txt or '-'}")
     for m in data.get("openrouter_models", [])[:4]:
         lines.append(f"- **[New Model `{m['created_date']}`] `{m['id']}`** (`{m['modality']}`, ctx `{m['context_length']:,}`, USD `{m['price_in_1m']}/{m['price_out_1m']}`/1M)")
     for key, tag in (("openai_blog", "OpenAI"), ("anthropic_blog", "Anthropic"), ("deepmind_blog", "DeepMind"), ("google_ai_blog", "Google AI"), ("hf_blog", "HF Blog")):
@@ -1053,9 +1171,11 @@ def _write_daily_brief_md(data: dict, db_rows: int) -> int:
         rels = ", ".join(f"{r['framework']} `{r['release']}`" for r in data["framework_releases"][:6])
         lines.append(f"- **[SDK Releases]** {rels}")
 
-    lines += ["", "## 2. AI Research (HF Daily + 7 arXiv Modality Tracks)"]
+    lines += ["", "## 2. AI Research (HF Daily + Semantic Scholar + 7 arXiv Modality Tracks)"]
     for p in data.get("hf_daily", [])[:6]:
         lines.append(f"- **[HF {p['id']}]** {p['title']} (`{p['upvotes']}↑`)")
+    for s in data.get("semantic_scholar_hot", [])[:3]:
+        lines.append(f"- **[S2/{s.get('year', '')}]** {s['title']} (cited `{s.get('cited_by', 0)}`) — {s.get('url', '')}")
     for track, items in (data.get("arxiv_tracks") or {}).items():
         if items:
             it = items[0]
@@ -1168,6 +1288,7 @@ def run_omni_radar() -> tuple[int, dict]:
         + len(results.get("science_rss") or [])  # type: ignore[arg-type]
         + len(results.get("europe_pmc") or [])  # type: ignore[arg-type]
         + len(results.get("biorxiv_medrxiv") or [])  # type: ignore[arg-type]
+        + len(results.get("semantic_scholar_hot") or [])  # type: ignore[arg-type]
     )
 
     paper_data = {
@@ -1291,4 +1412,161 @@ def search_trends(query: str, limit: int = 10, category: str = "", domain: str =
         "count": len(rows),
         "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 2),
         "results": rows,
+    }
+
+
+def _topic_arxiv(query: str, limit: int) -> list[dict]:
+    ns = {"a": "http://www.w3.org/2005/Atom"}
+    tokens = [t for t in re.findall(r"[A-Za-z0-9_-]+", query) if len(t) >= 2][:4]
+    expr = " AND ".join(f"all:{t}" for t in tokens) if len(tokens) > 1 else f"all:{query}"
+    url = (
+        "https://export.arxiv.org/api/query?search_query="
+        + urllib.parse.quote(expr)
+        + f"&sortBy=relevance&sortOrder=descending&max_results={limit}"
+    )
+    root = ET.fromstring(http_get_text(url, accept="application/atom+xml", timeout=12))
+    out: list[dict] = []
+    for entry in root.findall("a:entry", ns)[:limit]:
+        aid = (entry.findtext("a:id", "", ns) or "").split("/abs/")[-1]
+        title = _clean_text(entry.findtext("a:title", "", ns), 180)
+        if title:
+            out.append({
+                "id": aid,
+                "title": title,
+                "published": (entry.findtext("a:published", "", ns) or "")[:10],
+                "url": f"https://arxiv.org/abs/{aid}",
+            })
+    return out
+
+
+def _topic_openalex(query: str, limit: int) -> list[dict]:
+    url = (
+        "https://api.openalex.org/works?search="
+        + urllib.parse.quote(query)
+        + f"&filter=is_paratext:false&sort=relevance_score:desc&per-page={limit}"
+        "&select=id,doi,title,publication_year,cited_by_count,primary_location"
+    )
+    data = json.loads(http_get_text(url, timeout=12))
+    return [
+        {
+            "title": _clean_text(w.get("title"), 180),
+            "year": w.get("publication_year") or "",
+            "cited_by": int(w.get("cited_by_count") or 0),
+            "venue": ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "Preprint",
+            "url": w.get("doi") or w.get("id") or "",
+        }
+        for w in data.get("results", []) if w.get("title")
+    ][:limit]
+
+
+def _topic_hf_models(query: str, limit: int) -> list[dict]:
+    for term in (query, *(query.split()[:1] if " " in query else [])):
+        url = f"https://huggingface.co/api/models?search={urllib.parse.quote(term)}&sort=likes&direction=-1&limit={limit}"
+        raw = json.loads(http_get_text(url, timeout=10))
+        out = [
+            {
+                "id": m.get("id") or m.get("modelId") or "",
+                "task": m.get("pipeline_tag") or "-",
+                "likes": int(m.get("likes") or 0),
+                "downloads": int(m.get("downloads") or 0),
+                "url": f"https://huggingface.co/{m.get('id') or m.get('modelId') or ''}",
+            }
+            for m in raw if (m.get("id") or m.get("modelId"))
+        ][:limit]
+        if out:
+            return out
+    return []
+
+
+def _topic_github(query: str, limit: int) -> list[dict]:
+    url = f"https://api.github.com/search/repositories?q={urllib.parse.quote(query)}&sort=stars&order=desc&per_page={limit}"
+    data = json.loads(http_get_text(url, accept="application/vnd.github+json", timeout=12))
+    return [
+        {
+            "repo": r.get("full_name") or "",
+            "stars": int(r.get("stargazers_count") or 0),
+            "language": r.get("language") or "-",
+            "license": ((r.get("license") or {}) if isinstance(r.get("license"), dict) else {}).get("spdx_id") or "-",
+            "description": _clean_text(r.get("description"), 150),
+            "url": r.get("html_url") or "",
+        }
+        for r in (data.get("items") or [])[:limit] if r.get("full_name")
+    ]
+
+
+def run_topic_radar(query: str, limit: int = 5, save_brief: bool = False) -> dict:
+    """Legal, zero-cost Sci-Bot + Kaggle multi-angle topic synthesis across 7 live APIs + 90d FTS5."""
+    clean_q = " ".join((query or "").split())
+    lim = max(1, min(int(limit), 12))
+    tasks = {
+        "openalex": lambda: _topic_openalex(clean_q, lim),
+        "arxiv": lambda: _topic_arxiv(clean_q, lim),
+        "semantic_scholar": lambda: _fetch_semantic_scholar_papers(query=clean_q, limit=lim, recent_only=False),
+        "hf_models": lambda: _topic_hf_models(clean_q, lim),
+        "hf_spaces": lambda: _fetch_hf_spaces_query(clean_q, lim),
+        "kaggle_models": lambda: _fetch_kaggle_models(lim, search=clean_q),
+        "kaggle_datasets": lambda: _fetch_kaggle_datasets(lim, search=clean_q),
+        "github_repos": lambda: _topic_github(clean_q, lim),
+        "vault_90d_history": lambda: search_trends(clean_q, limit=lim).get("results", []),
+    }
+
+    sources: dict[str, list[dict]] = {}
+    errors: dict[str, str] = {}
+
+    def _run_one(item: tuple[str, object]) -> tuple[str, list[dict], str | None]:
+        k, fn = item
+        try:
+            res = fn()  # type: ignore[operator]
+            return k, (res if isinstance(res, list) else []), None
+        except Exception as exc:
+            return k, [], str(exc)
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
+        for key, rows, err in ex.map(_run_one, tasks.items()):
+            sources[key] = rows
+            if err:
+                errors[key] = err
+
+    md: list[str] = [f"# Multi-Angle Topic Synthesis: `{clean_q}`", f"> Generated: {utc_now_iso()} | Free Open-Access APIs + 90d FTS5 Vault"]
+    md += ["", "## 1. High-Impact Academic Papers (OpenAlex & Semantic Scholar / arXiv)"]
+    for p in sources["openalex"][:lim]:
+        md.append(f"- **[OpenAlex {p['year']}]** {p['title']} (*{p['venue']}*, cited `{p['cited_by']}`) — {p['url']}")
+    for p in sources["semantic_scholar"][:lim]:
+        md.append(f"- **[S2/{p['year']}]** {p['title']} (cited `{p['cited_by']}`) — {p['url']}")
+    for p in sources["arxiv"][:lim]:
+        md.append(f"- **[arXiv {p['id']}]** ({p['published']}) {p['title']} — {p['url']}")
+
+    md += ["", "## 2. Models, Benchmarks & Spaces (Hugging Face & Kaggle)"]
+    for m in sources["hf_models"][:lim]:
+        md.append(f"- **[HF Model `{m['id']}`]** `{m['task']}` | `{m['likes']:,}` likes / `{m['downloads']:,}` dl — {m['url']}")
+    for s in sources["hf_spaces"][:lim]:
+        md.append(f"- **[HF Space `{s['id']}`]** `{s['sdk']}` | trend `{s['trending_score']}` — {s['url']}")
+    for km in sources["kaggle_models"][:lim]:
+        md.append(f"- **[Kaggle Model `{km['ref']}`]** {km['title']} (`{km['votes']}` votes) — {km['url']}")
+    for kd in sources["kaggle_datasets"][:lim]:
+        md.append(f"- **[Kaggle Dataset `{kd['ref']}`]** {kd['title']} (`{kd['votes']}` votes, `{kd['license']}`) — {kd['url']}")
+
+    md += ["", "## 3. Open-Source Codebases & 90-Day Vault Memory"]
+    for g in sources["github_repos"][:lim]:
+        md.append(f"- **[GitHub `{g['repo']}`]** (`{g['stars']:,}*`, `{g['language']}`, `{g['license']}`) — {g['description']} ({g['url']})")
+    for h in sources["vault_90d_history"][:lim]:
+        md.append(f"- **[Vault FTS5 {h.get('fetched_date', '')} | {h.get('source', '')}]** {h.get('title', '')} — {h.get('summary', '')}")
+
+    markdown_brief = "\n".join(md) + "\n"
+    saved_path = ""
+    if save_brief:
+        slug = re.sub(r"[^a-z0-9]+", "-", clean_q.lower()).strip("-")[:60] or "topic"
+        out_path = INDEX_DIR / "topic_briefs" / f"{slug}.md"
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        out_path.write_text(markdown_brief, encoding="utf-8")
+        saved_path = str(out_path)
+
+    return {
+        "query": clean_q,
+        "generated_at": utc_now_iso(),
+        "summary_counts": {k: len(v) for k, v in sources.items()},
+        "saved_brief": saved_path,
+        "errors": errors,
+        "sources": sources,
+        "markdown_brief": markdown_brief,
     }
