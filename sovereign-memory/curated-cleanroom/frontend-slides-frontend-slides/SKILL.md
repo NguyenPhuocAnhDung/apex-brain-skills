@@ -281,7 +281,7 @@ If the user selected a self-generated custom wildcard, treat that preview's CSS 
 
 When converting PowerPoint files:
 
-1. **Extract content** — Run `python scripts/extract-pptx.py <input.pptx> <output_dir>` (install python-pptx if needed: `pip install python-pptx`)
+1. **Extract content** — Run `python scripts/extract-pptx.py <input.pptx> <output_dir>` (install `python-pptx` in an isolated venv if needed via `uv add python-pptx`)
 2. **Confirm with user** — Present extracted slide titles, content summaries, and image counts
 3. **Style selection** — Proceed to Phase 2 for style discovery
 4. **Generate HTML** — Convert to chosen style, preserving all text, images (from assets/), slide order, and notes only if explicitly requested; HTML comments remain visible in shared source

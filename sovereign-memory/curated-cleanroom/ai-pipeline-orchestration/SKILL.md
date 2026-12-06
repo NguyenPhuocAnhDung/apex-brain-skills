@@ -47,7 +47,7 @@ These are application design fragments: adapters, datasets, model files, secrets
 ## Prefect — Quick Start
 
 ```bash
-pip install prefect prefect-kubernetes
+uv add prefect prefect-kubernetes
 
 # Start Prefect server (or use Prefect Cloud)
 prefect server start

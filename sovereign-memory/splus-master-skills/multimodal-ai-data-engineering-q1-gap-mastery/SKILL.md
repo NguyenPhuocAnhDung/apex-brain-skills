@@ -17,7 +17,7 @@ Read [references/10-modality-playbooks.md](references/10-modality-playbooks.md) 
 4. **Compute-Matched Simple Baselines First**: Beat tuned `Seasonal Naive / ARIMA / LightGBM / Feature-MLP / Strongest Unimodal Backbone` BEFORE justifying complex deep/GNN/agent architectures.
 
 ## 2. Q1–Q2 Literature Gap Discovery & Daily Trend Radar
-1. **Check Daily Automated Trend Brief & AI Leaderboard First**: Read `$SKILLS_VAULT_DIR/index/DAILY_TREND_BRIEF.md` and `index/AI_MODEL_LEADERBOARD.md` (updated daily at `07:00` & on chat start across **38 Feeds / 8 Domains**) for the freshest 24–72h AI/research movements.
+1. **Check Daily Automated Trend Brief & AI Leaderboard First**: Read `$SKILLS_VAULT_DIR/index/DAILY_TREND_BRIEF.md` and `index/AI_MODEL_LEADERBOARD.md` (updated daily at `07:00` & on chat start across **47 Feeds / 8 Domains**, plus on-demand `vault_auto_sync.py topic "<keywords>"`) for the freshest 24–72h AI/research movements.
 2. **Verifiable Multi-Database Deep Search (Zero-CAPTCHA, 100% Sanctioned)**:
    - Never scrape bot-gated Google Scholar UI directly; query **OpenAlex** (250M+ works, venue/quartile/citation counts), **Semantic Scholar** (200M+ papers), **arXiv / bioRxiv / medRxiv**, **Crossref (DOI)**, **PubMed / Europe PMC**, and live **Web Search** (which cleanly surfaces Google Scholar citation footprints).
 3. **Mandatory 5-Column Q1–Q2 Literature Gap Matrix**:

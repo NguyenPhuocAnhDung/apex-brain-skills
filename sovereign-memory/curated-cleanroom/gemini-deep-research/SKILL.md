@@ -39,7 +39,7 @@ Modified: polling compatibility and cache/privacy review; no live API test. Stre
    ```bash
    export GEMINI_API_KEY=your-api-key-here
    ```
-   Or create a gitignored `.env` file in the skill directory; dotenv is optional and environment values take precedence.
+   Or configure a gitignored local environment config file in the skill directory; OS environment variables take precedence.
 
 ## Safety Gate
 

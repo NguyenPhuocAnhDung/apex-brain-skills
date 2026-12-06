@@ -65,7 +65,7 @@ python -c "import httpx, arxiv, fitz"
 
 If `python` is not on PATH, fall back to `py` (Windows launcher) or the
 absolute interpreter path — and remember to invoke pip via the same
-interpreter, e.g. `py -m pip install httpx arxiv PyMuPDF`.
+interpreter inside a project virtual environment, e.g. `uv pip install -r requirements.txt` (pinned `httpx`, `arxiv`, `PyMuPDF`).
 
 ### Step 2: Invoke the bundled CLI
 
@@ -167,7 +167,7 @@ follow-ups.
 
 ## Common Pitfalls
 
-- **Problem:** `需要安装 arxiv: pip install arxiv` or `需要安装 PyMuPDF: pip install PyMuPDF`.
+- **Problem:** `Missing optional dependency: arxiv` or `PyMuPDF` (`uv add arxiv PyMuPDF` in your project `.venv`).
   **Solution:** The script returns this friendly message instead of crashing
   when an optional dependency is missing. Offer to run the install command.
 

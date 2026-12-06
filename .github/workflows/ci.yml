@@ -1,0 +1,74 @@
+name: Apex Brain Skills CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bytecode syntax verification
+        run: python3 -B -m py_compile scripts/*.py
+
+      - name: Verify CV BBox QA CLI invariants
+        run: |
+          python3 -B - << 'PY'
+          import json, subprocess, tempfile
+          from pathlib import Path
+
+          conv = json.loads(subprocess.check_output(
+              ["python3", "-B", "scripts/cv_bbox_audit.py", "convert",
+               "--box", "10", "20", "110", "220", "--from", "xyxy", "--to", "yolo",
+               "--width", "640", "--height", "480"], text=True))
+          assert conv["valid"] is True and conv["converted"] == [0.09375, 0.25, 0.15625, 0.416667]
+
+          unmap = json.loads(subprocess.check_output(
+              ["python3", "-B", "scripts/cv_bbox_audit.py", "letterbox-unmap",
+               "--box", "120", "140", "320", "440",
+               "--orig-w", "1920", "--orig-h", "1080", "--dst-w", "640", "--dst-h", "640"], text=True))
+          assert unmap["valid"] is True and unmap["unmapped_xyxy"] == [360.0, 0.0, 960.0, 900.0]
+
+          with tempfile.TemporaryDirectory() as td:
+              coco = Path(td) / "coco.json"
+              coco.write_text(json.dumps({
+                  "images": [{"id": 1, "file_name": "img1.jpg", "width": 640, "height": 480}],
+                  "categories": [{"id": 1, "name": "obj"}],
+                  "annotations": [
+                      {"id": 1, "image_id": 1, "category_id": 1, "bbox": [-5, 10, 50, 50], "area": 2500},
+                      {"id": 2, "image_id": 1, "category_id": 1, "bbox": [100, 100, 0, 20], "area": 0},
+                      {"id": 3, "image_id": 1, "category_id": 1, "bbox": [200, 200, 16, 16], "area": 256},
+                      {"id": 4, "image_id": 1, "category_id": 1, "bbox": [300, 300, 100, 80], "area": 8000},
+                      {"id": 5, "image_id": 1, "category_id": 1, "bbox": [301, 301, 100, 80], "area": 8000}
+                  ]
+              }), encoding="utf-8")
+              rep = json.loads(subprocess.check_output(
+                  ["python3", "-B", "scripts/cv_bbox_audit.py", "audit-coco", "--coco", str(coco)], text=True))
+              assert rep["hard_defects_total"] == 3
+              assert rep["defects_by_type"]["duplicate_box_same_class"] == 1
+          print("CV BBox QA CLI tests passed!")
+          PY
+
+      - name: Enforce OWASP AST10 SAFE gate (0 critical, 0 warnings)
+        run: |
+          python3 -B - << 'PY'
+          import json, subprocess
+
+          for target in ("gateway", "sovereign-memory"):
+              out = subprocess.check_output(
+                  ["python3", "-B", "scripts/vault_auto_sync.py", "scan", target], text=True)
+              res = json.loads(out)
+              print(target, res["verdict"], "crit=", res["critical_count"], "warn=", res["warning_count"])
+              assert res["verdict"] == "SAFE", f"{target} failed: {res}"
+              assert res["critical_count"] == 0 and res["warning_count"] == 0
+          PY

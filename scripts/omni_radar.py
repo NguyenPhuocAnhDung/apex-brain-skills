@@ -575,20 +575,52 @@ def _fetch_europe_pmc(limit: int = 6) -> list[dict]:
     since_60d = (utc_now() - timedelta(days=60)).strftime("%Y-%m-%d")
     query = urllib.parse.quote(f"SRC:MED AND FIRST_PDATE:[{since_60d} TO {today}]")
     url = f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?query={query}&sort=CITED+desc&pageSize={limit}&format=json"
-    data = json.loads(http_get_text(url, timeout=18))
-    out: list[dict] = []
-    for r in (data.get("resultList") or {}).get("result", []):
-        pmid = str(r.get("pmid") or r.get("id") or "")
-        title = _clean_text(r.get("title"), 180)
+    try:
+        data = json.loads(http_get_text(url, timeout=6))
+        out: list[dict] = []
+        for r in (data.get("resultList") or {}).get("result", []):
+            pmid = str(r.get("pmid") or r.get("id") or "")
+            title = _clean_text(r.get("title"), 180)
+            if title:
+                out.append({
+                    "pmid": pmid, "title": title,
+                    "journal": r.get("journalTitle") or "MEDLINE",
+                    "pub_date": r.get("firstPublicationDate") or r.get("pubYear") or "",
+                    "cited_by": int(r.get("citedByCount") or 0),
+                    "url": f"https://europepmc.org/article/MED/{pmid}" if pmid else "https://europepmc.org/",
+                })
+        if out:
+            return out[:limit]
+    except Exception:
+        pass
+
+    # Fast official NCBI PubMed E-utilities fallback when Europe PMC times out
+    es_url = (
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed"
+        f"&term=machine+learning+OR+clinical+trial+OR+genomics&retmax={limit}&sort=pub+date&retmode=json"
+    )
+    es = json.loads(http_get_text(es_url, timeout=10))
+    ids = ((es.get("esearchresult") or {}).get("idlist") or [])[:limit]
+    if not ids:
+        return []
+    sum_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id={','.join(ids)}&retmode=json"
+    summary = json.loads(http_get_text(sum_url, timeout=10)).get("result") or {}
+    fallback: list[dict] = []
+    for pmid in ids:
+        rec = summary.get(pmid)
+        if not isinstance(rec, dict):
+            continue
+        title = _clean_text(rec.get("title"), 180)
         if title:
-            out.append({
-                "pmid": pmid, "title": title,
-                "journal": r.get("journalTitle") or "MEDLINE",
-                "pub_date": r.get("firstPublicationDate") or r.get("pubYear") or "",
-                "cited_by": int(r.get("citedByCount") or 0),
-                "url": f"https://europepmc.org/article/MED/{pmid}" if pmid else "https://europepmc.org/",
+            fallback.append({
+                "pmid": str(pmid),
+                "title": title,
+                "journal": rec.get("fulljournalname") or rec.get("source") or "PubMed",
+                "pub_date": str(rec.get("pubdate") or "")[:12],
+                "cited_by": 0,
+                "url": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
             })
-    return out[:limit]
+    return fallback[:limit]
 
 
 def _fetch_biorxiv_medrxiv(per_server: int = 4) -> list[dict]:
@@ -1493,7 +1525,19 @@ def _topic_hf_models(query: str, limit: int) -> list[dict]:
 
 def _topic_github(query: str, limit: int) -> list[dict]:
     url = f"https://api.github.com/search/repositories?q={urllib.parse.quote(query)}&sort=stars&order=desc&per_page={limit}"
-    data = json.loads(http_get_text(url, accept="application/vnd.github+json", timeout=12))
+    headers = {"User-Agent": "antigravity-vault-radar/6.2", "Accept": "application/vnd.github+json"}
+    gh_tok = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
+    if gh_tok:
+        headers["Authorization"] = f"Bearer {gh_tok}"
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=12) as resp:
+        raw = resp.read()
+        if raw[:2] == b"\x1f\x8b" or "gzip" in (resp.headers.get("Content-Encoding") or "").lower():
+            try:
+                raw = gzip.decompress(raw)
+            except OSError:
+                pass
+        data = json.loads(raw.decode("utf-8", errors="ignore"))
     return [
         {
             "repo": r.get("full_name") or "",
