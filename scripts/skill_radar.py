@@ -5,7 +5,10 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None  # Windows compatibility
 import json
 import os
 import re
@@ -787,7 +790,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
 def cmd_radar(args: argparse.Namespace) -> int:
     RADAR_DIR.mkdir(parents=True, exist_ok=True)
     lock_fh = None
-    if args.background_refresh:
+    if args.background_refresh and fcntl is not None:
         lock_fh = LOCK_PATH.open("w", encoding="utf-8")
         try:
             fcntl.flock(lock_fh.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -852,7 +855,7 @@ def cmd_radar(args: argparse.Namespace) -> int:
             print(f"Report      : {RADAR_REPORT_PATH}")
         return 0
     finally:
-        if lock_fh is not None:
+        if lock_fh is not None and fcntl is not None:
             try:
                 fcntl.flock(lock_fh.fileno(), fcntl.LOCK_UN)
                 lock_fh.close()

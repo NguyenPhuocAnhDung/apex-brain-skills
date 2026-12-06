@@ -14,15 +14,16 @@ Protect workspaces, credentials, and agent reasoning from prompt injections, hid
 
 ```bash
 # 1. Scan any file, skill folder, or cloned repo BEFORE loading or trusting it
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py scan /path/to/candidate_skill
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" scan /path/to/candidate_skill
 
-# 2. Full Radar refresh: gateway scan + GitHub discovery + 5-feed Daily Paper/World Digest
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py radar --all
+# 2. Full 38-Feed 8-Domain Radar refresh + Multi-Domain AI Model Leaderboard + 90d FTS5 DB
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" papers
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" audit-feeds
 
-# 3. Inspect Daily Digest & Quarantined GitHub Candidates
-head -n 60 /data/quyhv/data/skills-vault/knowledge-radar/DAILY_DIGEST.md
-cat /data/quyhv/data/skills-vault/knowledge-radar/RADAR_REPORT.md
-ls -la /data/quyhv/data/skills-vault/knowledge-radar/history/
+# 3. Inspect Daily Brief, AI Model Leaderboard & Query 90d Trend Memory
+cat "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/index/DAILY_TREND_BRIEF.md"
+cat "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/index/AI_MODEL_LEADERBOARD.md"
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" search-trends "<keywords>" --limit 8
 ```
 
 ## 2. 5-Class Zero-Trust Threat Model (`skill_radar.py`)
@@ -55,6 +56,6 @@ Every scanned file is evaluated against 5 active threat classes:
 
 ## 6. Automated Background Refresh & Health Verification
 
-- **Zero-Touch Session Trigger:** On every active chat turn (old or new), `skillctl.py route --hook` inspects `/data/quyhv/data/skills-vault/knowledge-radar/sync_state.json`. If stale (`>24h`), it spawns a detached `skill_radar.py radar --background-refresh` process protected by `flock` so concurrent chats never collide.
+- **Zero-Touch Session Trigger:** On every active chat turn (old or new), `session_hook.py` / `skillctl.py route --hook` inspects `$SKILLS_VAULT_DIR/index/sync_state.json`. If stale (`>24h`), it spawns a detached background `vault_auto_sync.py auto-refresh` process (using silent `pythonw.exe` on Windows).
 - **Unattended Daily Morning Cron (`07:00`):** Refreshes all 5 feeds (`HF Papers`, `arXiv`, `OpenAlex`, `Hacker News`, `CISA KEV`), audits `gateway/`, updates `RADAR_REPORT.md`, and syncs the 73 first-party repos whenever `manifest.json` exceeds `48h`.
 - **Health Check:** Verify `gateway_security_verdict == "SAFE"` inside `sync_state.json` after every manual or scheduled promotion.

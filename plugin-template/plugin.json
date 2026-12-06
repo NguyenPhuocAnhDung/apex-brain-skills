@@ -1,8 +1,8 @@
 {
   "name": "skills-vault-gateway",
-  "displayName": "Sovereign Apex OS v4.0 (3-Ring Tier S+)",
-  "description": "3-Ring Zero-Trust Sovereign Fortress: 11 Always-On Clean-Room Core Brains + universal-tech-tool-researcher + sovereign-memory + 73 verified first-party/author-original Tier S+ repos (0 community aggregators, 407 curated in 11 packs) + Daily 5-Feed Paper/Tech/Security Radar + Malware Gate.",
-  "version": "4.0.0",
+  "displayName": "Sovereign Apex OS v6.0 (3-Ring Tier S+ & 38-Feed Radar)",
+  "description": "3-Ring Zero-Trust Sovereign Fortress: 10 Always-On Clean-Room Core Brains + 52 audited pure-Markdown S+ skills in sovereign-memory/ (62 total) + 73 verified first-party Tier S+ repos (0 aggregators) + Autonomous 38-Feed 8-Domain Omnichannel Radar, Multi-Domain AI Model Leaderboard, 90d FTS5 Trend Memory, Self-Audit & OWASP AST10 Malware Gate.",
+  "version": "6.0.0",
   "suggestedPrompts": [
     "Convene the Hierarchical Academic & Enterprise Council to stress-test this research gap, unit economics, and regulatory risk",
     "Audit our dataset modality (Vision / DICOM / Speech / Time-Series / Tabular) for data leakage before training",

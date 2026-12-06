@@ -8,31 +8,35 @@ description: >-
 
 # GitHub Skills Vault Navigator (Apex v4.0)
 
-Your **3-Ring Zero-Trust Fortress** lives at `/data/quyhv/data/skills-vault/` (`$HOME/skills-vault/`), uniting **11 Always-On Core Brains** + clean-room `sovereign-memory/` (**Ring 0**), **73 verified first-party/author-original Tier S+ repositories** with **0 community aggregators** and **407 curated skills across 11 packs** (**Ring 1**), and **Automated Daily 5-Feed Radar + Malware Gate** (**Ring 2**).
+Your **3-Ring Zero-Trust Fortress** lives at `$SKILLS_VAULT_DIR` (defaults to `$HOME/skills-vault` on Linux/macOS or `D:\antigravity\skills-vault` on Windows), uniting **10 Core Brains** + **`52` pure-Markdown S+ skills** in `sovereign-memory/` (**62 total in Ring 0**), **73 verified first-party/author-original Tier S+ repositories** with **0 community aggregators** (**Ring 1**), and **Autonomous 38-Feed 8-Domain Radar + AI Model Leaderboard + OWASP AST10 Malware Gate** (**Ring 2**).
 
 ## 1. Quick Vault CLI Commands
 
 ```bash
-# 1. Vault statistics & 11-pack breakdown
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py stats
+# 1. Vault statistics & pack breakdown
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/skillctl.py" stats
 
 # 2. Bilingual FTS5 search (Vietnamese & English queries)
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py search "<query>" --limit 8
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/skillctl.py" search "<query>" --limit 8
 
 # 3. Search inside a specific curated pack
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py search "<query>" --pack gh-ai-ml-data-modalities --curated-only
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/skillctl.py" search "<query>" --pack gh-ai-ml-data-modalities --curated-only
 
 # 4. Inspect full SKILL.md instructions for a slug
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py show <skill-slug>
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/skillctl.py" show <skill-slug>
 
-# 5. Zero-Trust malware & prompt-injection scan
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py scan /path/to/skill
+# 5. Zero-Trust OWASP AST10 malware & prompt-injection scan
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" scan /path/to/skill
 
-# 6. Full daily Radar (Gateway Scan + GitHub Discovery + HF/arXiv/OpenAlex/HN/CISA KEV)
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py radar --all
+# 6. Full 38-Feed 8-Domain Radar + Multi-Domain AI Model Leaderboard + 90d FTS5 DB
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" papers
 
-# 7. Pull latest updates across 73 repos + rebuild SQLite FTS5 catalog & plugin
-python3 /data/quyhv/data/skills-vault/scripts/skillctl.py sync
+# 7. Query 90-day FTS5 trend archive & self-audit feed health
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" search-trends "<query>" --domain ai_rankings
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" audit-feeds
+
+# 8. Pull latest updates across repos + rebuild SQLite FTS5 catalog & plugin
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/skillctl.py" sync
 ```
 
 ## 2. 11 Curated Tier S+ Packs (407 Verified Skills)
@@ -51,9 +55,9 @@ python3 /data/quyhv/data/skills-vault/scripts/skillctl.py sync
 
 ## 3. Maintenance & Troubleshooting Runbook
 
-- **Catalog Out-of-Sync (`unmatched > 0` or missing newly added `sovereign-memory/` brief):** Re-run `python3 /data/quyhv/data/skills-vault/scripts/build_catalog.py`.
-- **Noisy Routing Hit or Slow Hook (`>300ms`):** Inspect `/data/quyhv/data/skills-vault/logs/router_hook.log` and test directly via stdin JSON with `lastUserInput` on `skillctl.py route --hook`.
-- **Freshness Audit:** Inspect `/data/quyhv/data/skills-vault/knowledge-radar/sync_state.json` and `crontab -l`.
+- **Catalog Out-of-Sync (`unmatched > 0` or missing newly added `sovereign-memory/` brief):** Re-run `python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/build_catalog.py"`.
+- **Noisy Routing Hit or Slow Hook (`>300ms`):** Inspect `"${SKILLS_VAULT_DIR:-$HOME/skills-vault}/logs/router_hook.log"` and test directly via stdin JSON on `session_hook.py` or `skillctl.py route --hook`.
+- **Freshness & Feed Audit:** Inspect `"${SKILLS_VAULT_DIR:-$HOME/skills-vault}/index/sync_state.json"`, `index/feed_health.json`, or run `vault_auto_sync.py audit-feeds`.
 
 ## 4. Semantic Auto-Routing & Anti-Noise Guarantees
 

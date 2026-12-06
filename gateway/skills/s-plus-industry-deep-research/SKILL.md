@@ -23,7 +23,7 @@ Execute **evidence-verified, cross-industry, adversarial intelligence** across T
 ## 2. Phase 2 — Freshness-First Evidence Hierarchy & Triangulation
 
 Never trust stale model priors on current market shares, pricing, benchmarks, or regulations:
-- **Check Local Daily Radar:** Inspect `/data/quyhv/data/skills-vault/knowledge-radar/DAILY_DIGEST.md` and `history/` for live shifts in papers, tech, and CISA CVEs.
+- **Check Local Daily Radar & AI Leaderboard:** Inspect `$SKILLS_VAULT_DIR/index/DAILY_TREND_BRIEF.md`, `index/AI_MODEL_LEADERBOARD.md`, and query 90d FTS5 memory via `vault_auto_sync.py search-trends "<keywords>"` for live shifts in papers, models, macro/VN policy, and CISA CVEs.
 - **Grade Every External Fact (`search_web` + primary docs):**
   - **Tier S (Primary Truth):** SEC filings, statutes/regulations, peer-reviewed studies, official pricing pages, upstream code/benchmarks.
   - **Tier A (Authoritative Industry):** Production engineering postmortems, vendor quota/limit docs, government census/trade data.

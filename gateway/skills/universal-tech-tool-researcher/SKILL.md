@@ -15,7 +15,7 @@ Never rely on stale LLM training memory or unvetted community wrappers when adop
 
 1. **Official Specs & Breaking-Change Audit (`Tier S`):** Query live docs (`search_web`) for current API signatures, CLI flags, config keys, rate/quota limits, pricing, and breaking changes vs older versions.
 2. **Upstream Repo, Releases & Open-Issue Audit (`Tier S/A`):** Inspect official GitHub releases, changelogs, open high-signal bug issues, deprecation notices, and runtime/CUDA/OS version constraints before recommending installation.
-3. **Independent Benchmarks & Paper Cross-Check (`Tier S/B`):** Cross-check `/data/quyhv/data/skills-vault/knowledge-radar/DAILY_DIGEST.md`, Hugging Face Daily Papers, `arXiv`, and `OpenAlex` for real independent evaluations (never vendor marketing slides alone).
+3. **Independent Benchmarks & Paper Cross-Check (`Tier S/B`):** Cross-check `$SKILLS_VAULT_DIR/index/AI_MODEL_LEADERBOARD.md`, `$SKILLS_VAULT_DIR/index/DAILY_TREND_BRIEF.md`, Hugging Face Daily Papers, `arXiv`, and `OpenAlex` for real independent evaluations (never vendor marketing slides alone).
 4. **Zero-Trust Security, License & Supply-Chain Gate:** Check CVEs/`CISA KEV`, SPDX license compatibility (`MIT`/`Apache-2.0` vs `AGPL`/proprietary), and package provenance. **HARD VETO:** NEVER run unvetted third-party remote shell installers or untrusted scripts.
 5. **Production TCO, Latency & Migration Tradeoff:** Quantify memory/VRAM footprint, `p95` latency, unit cost per 1k requests/hours, failure modes, and rollback path vs boring incumbent alternatives.
 
@@ -37,12 +37,12 @@ Otherwise, reject shiny-object syndrome and keep the battle-tested incumbent.
 ## 4. Clean-Room Self-Learning Loop (`sovereign-memory/`)
 
 When primary research produces a reusable technical workflow:
-1. Write a pure Markdown playbook (zero executable scripts!) to `/data/quyhv/data/skills-vault/sovereign-memory/tech-briefs/<topic-slug>/SKILL.md` containing:
+1. Write a pure Markdown playbook (zero executable scripts!) to `$SKILLS_VAULT_DIR/sovereign-memory/tech-briefs/<topic-slug>/SKILL.md` containing:
    - YAML frontmatter (`name`, `description`)
    - Verification date + primary source URLs
    - Verified install/API patterns, traps, and quantitative limits
-2. Security-scan immediately via `python3 /data/quyhv/data/skills-vault/scripts/skillctl.py scan /data/quyhv/data/skills-vault/sovereign-memory` -> MUST pass **`SAFE`** (`critical=0, high=0`).
-3. Rebuild the SQLite FTS5 catalog via `python3 /data/quyhv/data/skills-vault/scripts/build_catalog.py` so every future chat automatically surfaces your clean-room knowledge.
+2. Security-scan immediately via `python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" scan "$SKILLS_VAULT_DIR/sovereign-memory"` -> MUST pass **`SAFE`** (`critical=0`).
+3. Rebuild the SQLite FTS5 catalog via `python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/build_catalog.py"` so every future chat automatically surfaces your clean-room knowledge.
 
 ## 5. Hard VETO Rules
 - **VETO:** Recommending undocumented flags, deprecated APIs, or unverified benchmark numbers from memory.

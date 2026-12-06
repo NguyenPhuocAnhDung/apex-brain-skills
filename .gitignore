@@ -21,6 +21,8 @@ knowledge-radar/
 logs/
 manifest.json
 tmp/
+.staging/
+*.tmp
 
 # Python / OS / Editor Artifacts
 __pycache__/

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Portable Clean-Room Bootstrap for Apex Brain Skills (Sovereign Apex OS v4.0)
+# Portable Clean-Room Bootstrap for Apex Brain Skills (Sovereign Apex OS v6.0)
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -29,10 +29,11 @@ python3 "${SKILLS_VAULT_DIR}/scripts/clone_repos.py"
 echo "[4/5] Building SQLite FTS5 catalog (407 curated skills / 11 packs) & syncing plugin ..."
 python3 "${SKILLS_VAULT_DIR}/scripts/build_catalog.py"
 
-echo "[5/5] Running Zero-Trust Malware Scan & initial 5-Feed Daily Radar ..."
-python3 "${SKILLS_VAULT_DIR}/scripts/skillctl.py" scan "${SKILLS_VAULT_DIR}/gateway"
-python3 "${SKILLS_VAULT_DIR}/scripts/skillctl.py" scan "${SKILLS_VAULT_DIR}/sovereign-memory"
-python3 "${SKILLS_VAULT_DIR}/scripts/skillctl.py" radar --all
+echo "[5/5] Running Zero-Trust OWASP AST10 Scan & initial 38-Feed 8-Domain Radar ..."
+python3 "${SKILLS_VAULT_DIR}/scripts/vault_auto_sync.py" scan "${SKILLS_VAULT_DIR}/gateway"
+python3 "${SKILLS_VAULT_DIR}/scripts/vault_auto_sync.py" scan "${SKILLS_VAULT_DIR}/sovereign-memory"
+python3 "${SKILLS_VAULT_DIR}/scripts/vault_auto_sync.py" papers
+python3 "${SKILLS_VAULT_DIR}/scripts/vault_auto_sync.py" audit-feeds
 python3 "${SKILLS_VAULT_DIR}/scripts/skillctl.py" stats
 
-echo "Done! Apex Brain Skills v4.0 is live."
+echo "Done! Apex Brain Skills v6.0 is live."

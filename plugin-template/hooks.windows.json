@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B \"__VAULT_ROOT__\\scripts\\session_hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreInvocation": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -B \"__VAULT_ROOT__\\scripts\\session_hook.py\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

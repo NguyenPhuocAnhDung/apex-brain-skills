@@ -3,7 +3,7 @@
 # rebuilds SQLite FTS5 catalog + curated packs + Antigravity gateway plugin, and logs sync history.
 set -euo pipefail
 
-VAULT_ROOT="${SKILLS_VAULT_DIR:-/data/quyhv/data/skills-vault}"
+VAULT_ROOT="${SKILLS_VAULT_DIR:-$HOME/skills-vault}"
 LOG_DIR="${VAULT_ROOT}/logs"
 HISTORY_FILE="${LOG_DIR}/sync_history.jsonl"
 mkdir -p "$LOG_DIR"

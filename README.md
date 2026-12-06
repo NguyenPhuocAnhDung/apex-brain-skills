@@ -1,12 +1,12 @@
-# Apex Brain Skills — Sovereign Apex OS v4.0
+# Apex Brain Skills — Sovereign Apex OS v6.0
 
-> **3-Ring Zero-Trust Fortress for Multi-Industry Strategy, Scientific Research (Q1–Q2), 10-Modality AI/Data Engineering, Software Craft & Autonomous Daily Knowledge Radar.**
+> **Cross-Platform (Windows + Linux/macOS) 3-Ring Zero-Trust Fortress for Multi-Industry Strategy, Scientific Research (Q1–Q2), 10-Modality AI/Data Engineering, Software Craft & Autonomous 38-Feed 8-Domain Daily Intelligence.**
 >
-> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 11 Bộ Não Cốt Lõi Tier S+ (100% S+) + Trí nhớ Tự học Sạch (`sovereign-memory/`) + 73 Repo Chính chủ Đầu ngành (0 aggregator cộng đồng, 407 skill tinh tuyển qua 11 pack) + Radar 5 Nguồn Sống Hằng ngày & Cổng Chặn Mã Độc.*
+> *Kiến trúc Pháo Đài Tri Thức 3 Vòng Zero-Trust: 10 Bộ Não Cốt Lõi Tier S+ + **62 pure-Markdown S+ skills** (`10` Core Brains + `22` clean-room + `30` S+ Industry/Adversarial Master Skills) + 73 Repo Chính chủ Đầu ngành (0 aggregator) + **Radar 38 Nguồn / 8 Lĩnh Vực + Bảng Xếp Hạng Model AI Đa Chiều + Bộ Nhớ FTS5 90 Ngày + Tự Chẩn Đoán `audit-feeds`**.*
 
 [![Security Gate](https://img.shields.io/badge/Clean--Room_Core-SAFE_(0_Critical)-brightgreen)](#security--zero-secrets-guarantee)
-[![Core Brains](https://img.shields.io/badge/Core_Brains-11%2F11_Tier_S%2B-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
-[![Curated Packs](https://img.shields.io/badge/Curated_Skills-407_across_11_Packs-purple)](#ring-1--11-curated-tier-s-multi-industry-packs-407-skills)
+[![Core Brains](https://img.shields.io/badge/S%2B_Pure--Markdown_Skills-62_Audited-blue)](#ring-0--11-always-on-core-sovereign-brains-1111-s)
+[![Omni Radar](https://img.shields.io/badge/Omni_Radar-38_Feeds_%2F_8_Domains-purple)](#ring-2--autonomous-38-feed-8-domain-radar-ai-leaderboard--zero-trust-gate)
 [![Zero Aggregators](https://img.shields.io/badge/Aggregators-Purged_(73_First--Party_Repos)-success)](#security--zero-secrets-guarantee)
 
 ---
@@ -15,16 +15,17 @@
 
 ```mermaid
 flowchart TD
-    User["User Prompt (Old or New Chat Window)"] --> Hook["PreInvocation Hook (<140ms): skillctl.py route --hook"]
+    User["User Prompt (Old or New Chat Window)"] --> Hook["SessionStart/PreInvocation Hook: session_hook.py (<90ms, silent pythonw on Windows)"]
     Hook --> Gate{"Stale > 24h?"}
-    Gate -- Yes --> BgRadar["Background Flock Daemon: skill_radar.py --background-refresh"]
+    Gate -- Yes --> BgRadar["Background Silent Daemon: vault_auto_sync.py auto-refresh"]
     Gate -- No --> Router["Bilingual EN/VI FTS5 Semantic Auto-Router"]
-    BgRadar --> Digest["5-Feed Daily Digest + 30-Day Rolling History"]
-    BgRadar --> Quarantine["GitHub Radar Report (CANDIDATE_UNVETTED Quarantine)"]
-    Quarantine --> Scanner["Zero-Trust Malware & PI Gate: skillctl.py scan"]
-    Scanner -- "SAFE (Markdown only)" --> Ring0["Ring 0: 11 S+ Core Brains + sovereign-memory/"]
+    BgRadar --> Digest["38-Feed 8-Domain Brief + AI_MODEL_LEADERBOARD.md + 90d FTS5 DB"]
+    BgRadar --> Health["Self-Audit Health: audit-feeds (feed_health.json)"]
+    BgRadar --> Quarantine["GitHub Radar Queue (Unimported until AST10 SAFE)"]
+    Quarantine --> Scanner["Zero-Trust OWASP AST10 Scanner: vault_auto_sync.py scan"]
+    Scanner -- "SAFE (0 Critical)" --> Ring0["Ring 0: 10 Core Brains + 52 sovereign-memory/ Skills"]
     Router --> Ring0
-    Router --> Ring1["Ring 1: 73 First-Party Tier S+ Repos (407 Curated Skills / 11 Packs)"]
+    Router --> Ring1["Ring 1: 73 First-Party Tier S+ Repos (Curated Multi-Industry Packs)"]
     Ring0 --> Output["Evidence-Verified Master Plan S+ & Stratified Council Debate"]
     Ring1 --> Output
 ```
@@ -55,8 +56,9 @@ Tất cả 11 bộ não lõi đều được chuẩn hóa và kiểm toán đạ
 | 10 | `code-and-token-efficiency` | Search-before-read line slicing, surgical diffs, no duplicate logic, context-rot prevention & verification discipline. |
 | 11 | `github-skills-vault-navigator` | CLI & semantic FTS5 router guide across all 73 first-party repos, `sovereign-memory/`, and 11 curated packs. |
 
-### Clean-Room `sovereign-memory/` (`23` Audited Pure-Markdown Files — `SAFE`)
-- `sovereign-memory/curated-cleanroom/`: Houses **23 pure-Markdown skills** (including **5 former thin stubs rebuilt to full Tier S+**: `ctx-doctor`, `ctx-stats`, `handoff`, `safe-refactor`, `intended-vs-implemented`, plus clean-room extractions of `langgraph`, `rag-engineer`, `papers-skill`, `verify-citations`, `prompt-injection-defense`, etc. with zero external scripts).
+### Clean-Room `sovereign-memory/` (`52` Audited Pure-Markdown Files + `10` Ring 0 Core Brains = `62` S+ Skills — `0` Critical Threats)
+- `sovereign-memory/curated-cleanroom/`: Houses **22 pure-Markdown skills** (including `ctx-doctor`, `ctx-stats`, `handoff`, `safe-refactor`, `intended-vs-implemented`, `langgraph`, `rag-engineer`, `papers-skill`, `verify-citations`, `prompt-injection-defense`, etc.).
+- `sovereign-memory/splus-master-skills/`: Houses **30 specialized S+ Master Skills** spanning Adversarial Expert Council War-Room (`40` enterprise roles × `35` academic/NCKH angles), 10-Modality Zero-Leakage AI & Q1–Q2 Gap Mastery, OWASP AST10 Security Guard, BABOK/BPMN, Fintech/AML/Tax/E-Invoice, Legal/GRC, Supply Chain/WMS/TMS, Healthcare/EdTech, Growth/MEDDPICC, and Production SRE/QA.
 - `sovereign-memory/tech-briefs/`: Persistent self-learning folder where `universal-tech-tool-researcher` stores verified playbooks for new technologies discovered during live work.
 
 ---
@@ -81,19 +83,22 @@ Quality distribution across all **407 curated skills**: **`386` Tier S+ (`94.8%`
 
 ---
 
-## Ring 2 — Autonomous Daily 5-Feed Radar & Zero-Trust Malware Gate
+## Ring 2 — Autonomous 38-Feed 8-Domain Radar, AI Leaderboard & Zero-Trust Gate
 
-- **5 Live Daily Knowledge Feeds (`knowledge-radar/DAILY_DIGEST.md`):**
-  1. **Hugging Face Daily Papers** (Trending AI/ML/Multimodal papers)
-  2. **arXiv API** across 4 clusters (`cs.AI/LG/CL`, `cs.CV/eess.AS`, `stat.ML/q-fin.ST`, `q-bio.QM/physics.med-ph`)
-  3. **OpenAlex** recent high-impact cross-discipline works
-  4. **Hacker News** live tech, product & business signals
-  5. **CISA KEV** live known exploited cybersecurity vulnerabilities
-  - Keeps a **30-day rolling snapshot archive** (`knowledge-radar/history/YYYY-MM-DD.json`) so returning after days away preserves trend continuity.
-- **Zero-Touch Old & New Chat Integration (`skillctl.py route --hook`):**
-  - Runs in **`~75–140ms`** on active chat turns (both old open threads and brand-new chats).
-  - Automatically triggers non-blocking `flock`-protected background refresh if `sync_state.json` is `>24h` stale, and pulls all 73 first-party repos cleanly when `>48h` stale.
-  - Excludes `/docs/{es,ja,zh,ko,pt,fr,de}/`, `/i18n/`, `/evals/`, `/tests/`, CJK collisions, and Vietnamese-English homograph false positives.
+- **38 Live Free Sources Across 8 Domains (`index/DAILY_TREND_BRIEF.md` + `index/AI_MODEL_LEADERBOARD.md`):**
+  1. **`ai_rankings` (7 feeds):** `OpenRouter Frontier Catalog` (context, modality, USD/1M price), `SWE-bench` (Verified/Multilingual/Multimodal), `Aider Polyglot`, `EvalPlus`, `Stanford HELM`, `Hugging Face Trending Models & Datasets`.
+  2. **`ai_labs_releases` (6 feeds):** `OpenAI News`, `Google DeepMind`, `Google AI Blog`, `Anthropic News`, `Hugging Face Blog`, and GitHub Atom Releases for `8` core SDKs (`vLLM`, `Transformers`, `LangGraph`, `PydanticAI`, `Google GenAI Py`, `Ollama`, `uv`, `DuckDB`).
+  3. **`ai_research` (2 feeds / 7 tracks):** `HF Daily Papers` + `arXiv` across 7 tracks (`LLM/Agents`, `CV/Medical`, `Speech/Multimodal`, `Time-Series/Tabular`, `Robotics`, `Cybersecurity`, `Econ/Quant`).
+  4. **`science_biomed` (5 feeds):** `Nature`, `Science (AAAS)`, `OpenAlex` fastest-cited 60d, `Europe PMC / PubMed`, `bioRxiv & medRxiv`.
+  5. **`dev_tech` (6 feeds):** `GitHub Hot Tools (14d)`, `TechCrunch AI`, `MIT Technology Review`, `Ars Technica`, `Hacker News`, `Lobste.rs`.
+  6. **`security` (1 feed):** `CISA KEV` actively exploited CVEs (with official `cisagov/kev-data` GitHub fallback).
+  7. **`global_macro` (4 feeds):** `CNBC Business`, `BBC Business`, `US Federal Reserve`, `World Bank`.
+  8. **`vietnam_all` (7 feeds):** `VnExpress` (Kinh doanh / Số hóa / Pháp luật), `Tuổi Trẻ` (Kinh doanh / Công nghệ), `VietNamNet` (Kinh doanh / Pháp luật).
+- **90-Day Searchable FTS5 Archive + Self-Audit (`radar_history.db` + `audit-feeds`):**
+  - Query past 90 days across any domain in `<2ms`: `vault_auto_sync.py search-trends "<query>" --domain ai_rankings`.
+  - Per-feed health & latency self-audit in `index/feed_health.json` via `vault_auto_sync.py audit-feeds`.
+- **Cross-Platform Silent Auto-Trigger (`session_hook.py`):**
+  - Runs in `<90ms` on active chat turns (both old open threads and brand-new chats), automatically spawning a silent `pythonw.exe` background refresh on Windows (or detached daemon on Linux/macOS) if `>24h` stale.
 
 ---
 
@@ -108,24 +113,31 @@ This repository is audited for **Zero Key / Zero Credential Exposure**:
 
 ## Quick Start / Hướng Dẫn Cài Đặt Nhanh
 
+### Linux / macOS
 ```bash
-# 1. Clone clean repository
 git clone https://github.com/NguyenPhuocAnhDung/apex-brain-skills.git
 cd apex-brain-skills
-
-# 2. Bootstrap local vault (~/.gemini/config/plugins/skills-vault-gateway + ~/skills-vault)
 ./install.sh
 
-# 3. Verify vault stats, security scan & live 5-feed daily radar
-python3 "$HOME/skills-vault/scripts/skillctl.py" stats
-python3 "$HOME/skills-vault/scripts/skillctl.py" scan "$HOME/skills-vault/gateway"
-python3 "$HOME/skills-vault/scripts/skillctl.py" radar --all
-python3 "$HOME/skills-vault/scripts/skillctl.py" search "du bao chuoi thoi gian va hoi dong nckh" --limit 6
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" scan "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/gateway"
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" papers
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" audit-feeds
+python3 "${SKILLS_VAULT_DIR:-$HOME/skills-vault}/scripts/vault_auto_sync.py" search-trends "Claude OR Qwen" --domain ai_rankings --limit 5
 ```
 
-### Optional Unattended Daily Cron (`07:00`)
+### Windows (PowerShell + Silent `pythonw.exe`)
+```powershell
+git clone https://github.com/NguyenPhuocAnhDung/apex-brain-skills.git
+cd apex-brain-skills
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -RegisterDailyTask
+
+python -B "$env:SKILLS_VAULT_DIR\scripts\vault_auto_sync.py" rankings
+python -B "$env:SKILLS_VAULT_DIR\scripts\vault_auto_sync.py" search-trends "Việt Nam OR doanh nghiệp" --domain vietnam_all --limit 5
+```
+
+### Optional Unattended Daily Cron (`07:00`, Linux/macOS)
 ```bash
-0 7 * * * SKILLS_VAULT_DIR="$HOME/skills-vault" /usr/bin/python3 "$HOME/skills-vault/scripts/skill_radar.py" radar --background-refresh
+0 7 * * * SKILLS_VAULT_DIR="$HOME/skills-vault" /usr/bin/python3 "$HOME/skills-vault/scripts/vault_auto_sync.py" auto-refresh
 ```
 
 ## License
